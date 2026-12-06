@@ -16,7 +16,7 @@ jobs:
         persist-credentials: false
     - name: Apply queue commands
       env:
-        GH_TOKEN: ${{ secrets.XAEBIA_TOKEN }}
+        GH_TOKEN: ${{ secrets.QUEUE_TOKEN || secrets.XAEBIA_TOKEN }}
       run: |
         set -euo pipefail
         id_of() { gh api "repos/Xaebia/sexos/pulls/$1" --jq .node_id; }
