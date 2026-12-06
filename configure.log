@@ -1,0 +1,380 @@
+The Meson build system
+Version: 1.12.1
+Source dir: /home/runner/work/_temp/nvk-pilot/mesa-25.0.3
+Build dir: /home/runner/work/_temp/nvk-pilot/mesa-build
+Build type: cross build
+Project name: mesa
+Project version: 25.0.3
+C compiler for the host machine: /usr/bin/python3 /home/runner/work/sexos-surculus/sexos-surculus/ports/mesa-nvk/mesa-port/cc.py /usr/bin/clang /home/runner/work/_temp/nvk-pilot/rust-build/x86_64-sex-std/release/libsexos_mesa_crt.a /home/runner/work/_temp/sdk (clang 18.1.3 "Ubuntu clang version 18.1.3 (1ubuntu1)")
+C linker for the host machine: /usr/bin/python3 /home/runner/work/sexos-surculus/sexos-surculus/ports/mesa-nvk/mesa-port/cc.py /usr/bin/clang /home/runner/work/_temp/nvk-pilot/rust-build/x86_64-sex-std/release/libsexos_mesa_crt.a /home/runner/work/_temp/sdk ld.lld 18.1.3
+C++ compiler for the host machine: /usr/bin/python3 /home/runner/work/sexos-surculus/sexos-surculus/ports/mesa-nvk/mesa-port/cc.py /usr/bin/clang++ /home/runner/work/_temp/nvk-pilot/rust-build/x86_64-sex-std/release/libsexos_mesa_crt.a /home/runner/work/_temp/sdk (clang 18.1.3 "Ubuntu clang version 18.1.3 (1ubuntu1)")
+C++ linker for the host machine: /usr/bin/python3 /home/runner/work/sexos-surculus/sexos-surculus/ports/mesa-nvk/mesa-port/cc.py /usr/bin/clang++ /home/runner/work/_temp/nvk-pilot/rust-build/x86_64-sex-std/release/libsexos_mesa_crt.a /home/runner/work/_temp/sdk ld.lld 18.1.3
+C compiler for the build machine: cc (gcc 13.3.0 "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0")
+C linker for the build machine: cc ld.bfd 2.42
+C++ compiler for the build machine: c++ (gcc 13.3.0 "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0")
+C++ linker for the build machine: c++ ld.bfd 2.42
+Build machine cpu family: x86_64
+Build machine cpu: x86_64
+Host machine cpu family: x86_64
+Host machine cpu: x86_64
+Target machine cpu family: x86_64
+Target machine cpu: x86_64
+Checking for size of "void*" : 8 
+../../_temp/nvk-pilot/mesa-25.0.3/meson.build:527: WARNING: cannot auto-detect -mtls-dialect when cross-compiling, using compiler default
+Dependency libglvnd for host machine skipped: feature glvnd disabled
+Dependency vdpau for host machine skipped: feature gallium-vdpau disabled
+Program glslangValidator found: NO
+Dependency libva for host machine skipped: feature gallium-va disabled
+../../_temp/nvk-pilot/mesa-25.0.3/meson.build:807: WARNING: add_languages is missing native:, assuming languages are wanted for both host and build.
+Rust compiler for the host machine: /home/runner/.rustup/toolchains/nightly-2026-07-22-x86_64-unknown-linux-gnu/bin/rustc -Zunstable-options --target /home/runner/work/sexos-surculus/sexos-surculus/x86_64-sex-std.json --extern force:sex_std=/home/runner/work/_temp/nvk-pilot/rust-build/x86_64-sex-std/release/deps/libsex_std-d2f0ef526147162d.rlib -C link-arg=-fuse-ld=lld -C link-arg=-nostdlib -C link-arg=-Wl,-pie -L dependency=/home/runner/work/_temp/nvk-pilot/rust-build/release/deps -L dependency=/home/runner/work/_temp/nvk-pilot/rust-build/x86_64-sex-std/release/deps -L /home/runner/work/_temp/nvk-pilot/rust-build/x86_64-sex-std/release/deps -C linker=/usr/bin/clang -C link-arg=--target=x86_64-unknown-none-elf (rustc 1.99.0 "1.99.0-nightly")
+Rust linker for the host machine: /usr/bin/clang --target=x86_64-unknown-none-elf ld.lld 18.1.3
+Rust compiler for the build machine: /home/runner/.rustup/toolchains/nightly-2026-07-22-x86_64-unknown-linux-gnu/bin/rustc -C linker=cc (rustc 1.99.0 "1.99.0-nightly")
+Rust linker for the build machine:  ld.bfd 2.42
+Program bindgen found: YES (/home/runner/.cargo/bin/bindgen)
+Program python3 found: YES 3.12.3 3.12.3 (/usr/bin/python3)
+Fetching value of define "ETIME" : 62 
+Compiler for C supports arguments -gsplit-dwarf: YES 
+Compiler for C supports link arguments -Wl,--gdb-index: YES 
+Checking for function "bswap32" : YES 
+Checking for function "bswap64" : YES 
+Checking for function "clz" : YES 
+Checking for function "clzll" : YES 
+Checking for function "ctz" : YES 
+Checking for function "expect" : YES 
+Checking for function "ffs" : YES 
+Checking for function "ffsll" : YES 
+Checking for function "popcount" : YES 
+Checking for function "popcountll" : YES 
+Checking for function "unreachable" : YES 
+Checking for function "types_compatible_p" : YES 
+Compiler for C supports function attribute const: YES 
+Compiler for C supports function attribute flatten: YES 
+Compiler for C supports function attribute malloc: YES 
+Compiler for C supports function attribute pure: YES 
+Compiler for C supports function attribute unused: YES 
+Compiler for C supports function attribute warn_unused_result: YES 
+Compiler for C supports function attribute weak: YES 
+Compiler for C supports function attribute format: YES 
+Compiler for C supports function attribute packed: YES 
+Compiler for C supports function attribute returns_nonnull: YES 
+Compiler for C supports function attribute alias: YES 
+Compiler for C supports function attribute noreturn: YES 
+Compiler for C supports function attribute optimize: NO 
+Compiler for C supports function attribute visibility:hidden: YES 
+Checking if "__uint128_t" compiles: YES 
+Checking for function "reallocarray" : YES 
+Checking for function "fmemopen" : YES 
+Checking if "gc-sections" links: YES 
+Compiler for C supports arguments -Werror=implicit-function-declaration: YES 
+Compiler for C supports arguments -Werror=missing-prototypes: YES 
+Compiler for C supports arguments -Werror=return-type: YES 
+Compiler for C supports arguments -Werror=empty-body: YES 
+Compiler for C supports arguments -Werror=incompatible-pointer-types: YES 
+Compiler for C supports arguments -Werror=int-conversion: YES 
+Compiler for C supports arguments -Wimplicit-fallthrough: YES 
+Compiler for C supports arguments -Wmisleading-indentation: YES 
+Compiler for C supports arguments -Wno-missing-field-initializers: YES 
+Compiler for C supports arguments -Wno-format-truncation: YES 
+Compiler for C supports arguments -Wno-nonnull-compare: NO 
+Compiler for C supports arguments -fno-math-errno: YES 
+Compiler for C supports arguments -fno-trapping-math: YES 
+Compiler for C supports arguments -Qunused-arguments: YES 
+Compiler for C supports arguments -fno-common: YES 
+Compiler for C supports arguments -Wno-unknown-pragmas: YES 
+Compiler for C supports arguments -Wno-microsoft-enum-value: YES 
+Compiler for C supports arguments -Wno-unused-function: YES 
+Compiler for C supports arguments -Werror=format: YES 
+Compiler for C supports arguments -Wformat-security: YES 
+Compiler for C supports arguments -Werror=thread-safety: YES 
+Compiler for C supports arguments -ffunction-sections: YES 
+Compiler for C supports arguments -fdata-sections: YES 
+Compiler for C++ supports arguments -Werror=return-type: YES 
+Compiler for C++ supports arguments -Werror=empty-body: YES 
+Compiler for C++ supports arguments -Wmisleading-indentation: YES 
+Compiler for C++ supports arguments -Wno-non-virtual-dtor: YES 
+Compiler for C++ supports arguments -Wno-missing-field-initializers: YES 
+Compiler for C++ supports arguments -Wno-format-truncation: YES 
+Compiler for C++ supports arguments -fno-math-errno: YES 
+Compiler for C++ supports arguments -fno-trapping-math: YES 
+Compiler for C++ supports arguments -Qunused-arguments: YES 
+Compiler for C++ supports arguments -flifetime-dse=1: NO 
+Compiler for C++ supports arguments -Wno-unknown-pragmas: YES 
+Compiler for C++ supports arguments -Wno-microsoft-enum-value: YES 
+Compiler for C++ supports arguments -Werror=format: YES 
+Compiler for C++ supports arguments -Wformat-security: YES 
+Compiler for C++ supports arguments -ffunction-sections: YES 
+Compiler for C++ supports arguments -fdata-sections: YES 
+Compiler for C supports arguments -Wno-override-init: YES 
+Compiler for C supports arguments -Wno-initializer-overrides: YES 
+Compiler for C supports arguments -Werror=pointer-arith: YES 
+Compiler for C supports arguments -Werror=vla: YES 
+Compiler for C supports arguments -Werror=gnu-empty-initializer: YES 
+Compiler for C++ supports arguments -Werror=pointer-arith: YES 
+Compiler for C++ supports arguments -Werror=vla: YES 
+Compiler for C++ supports arguments -Werror=gnu-empty-initializer: YES 
+Checking for function "__builtin_ia32_clflushopt" : YES 
+Checking if "GCC atomic builtins" compiles: YES 
+Checking if "GCC atomic builtins required -latomic" links: YES 
+Checking if "GCC 64bit atomics" with dependency  links: YES 
+Library ws2_32 found: NO
+Header "sys/sysmacros.h" has symbol "major" : YES 
+Header "sys/sysmacros.h" has symbol "minor" : YES 
+Header "sys/sysmacros.h" has symbol "makedev" : YES 
+Header "sys/mkdev.h" has symbol "major" : NO 
+Check usable header "sched.h" : YES 
+Checking for function "sched_getaffinity" : YES 
+Check usable header "sys/sysctl.h" : NO 
+Check usable header "xlocale.h" : NO 
+Check usable header "linux/futex.h" : NO 
+Check usable header "endian.h" : YES 
+Check usable header "dlfcn.h" : YES 
+Check usable header "sys/shm.h" : YES 
+Check usable header "cet.h" : YES 
+Check usable header "pthread_np.h" : NO 
+Check usable header "sys/inotify.h" : YES 
+Check usable header "linux/udmabuf.h" : NO 
+Checking for function "strtof" : YES 
+Checking for function "mkostemp" : YES 
+Checking for function "memfd_create" : NO 
+Checking for function "random_r" : NO 
+Checking for function "flock" : NO 
+Checking for function "strtok_r" : YES 
+Checking for function "getrandom" : YES 
+Checking for function "qsort_s" : NO 
+Checking for function "posix_fallocate" : NO 
+Checking for function "secure_getenv" : NO 
+Checking if "GNU qsort_r" links: YES 
+Header "time.h" has symbol "struct timespec" : YES 
+Checking for function "thrd_create" : YES 
+Header "math.h" has symbol "issignaling" : NO 
+Checking for function "posix_memalign" : YES 
+Checking whether type "struct dirent" has member "d_type" : YES 
+Checking if "strtod has locale support" links: YES 
+Checking if "Bsymbolic" links: YES 
+Checking if "version-script" links: YES 
+Checking if "dynamic-list" links: YES 
+Compiler for C supports link arguments -Wl,--build-id=sha1: YES 
+Checking for function "dl_iterate_phdr" : YES 
+Checking for function "clock_gettime" : YES 
+Dependency zlib for host machine skipped: feature zlib disabled
+Dependency libzstd for host machine skipped: feature zstd disabled
+Run-time dependency threads found: YES
+Checking for function "pthread_setaffinity_np" with dependency threads: YES 
+Dependency expat for host machine skipped: feature expat disabled
+Library m found: YES
+Found pkg-config: YES (/usr/bin/pkg-config) 1.8.1
+Found CMake: NO
+Run-time dependency libudev found: NO  (tried pkg-config and cmake)
+Run-time dependency spirv-tools found: NO  (tried pkg-config and cmake)
+Run-time dependency lua54 found: NO  (tried pkg-config and cmake)
+Run-time dependency lua5.4 found: NO  (tried pkg-config and cmake)
+Run-time dependency lua-5.4 found: NO  (tried pkg-config and cmake)
+Run-time dependency lua53 found: NO  (tried pkg-config and cmake)
+Run-time dependency lua5.3 found: NO  (tried pkg-config and cmake)
+Run-time dependency lua-5.3 found: NO  (tried pkg-config and cmake)
+Run-time dependency lua found: NO  (tried pkg-config and cmake)
+Run-time dependency libelf found: NO  (tried pkg-config and cmake)
+Library elf found: NO
+Run-time dependency valgrind found: NO  (tried pkg-config)
+Program bison found: YES (/usr/bin/bison)
+Program bison found: YES 3.8.2 3.8.2 (/usr/bin/bison)
+Program flex found: YES (/usr/bin/flex)
+Run-time dependency libunwind found: NO  (tried pkg-config and cmake)
+Library sensors found: NO
+Program nm found: YES (/usr/bin/nm)
+Program symbols-check.py found: YES (/opt/pipx/venvs/meson/bin/python /home/runner/work/_temp/nvk-pilot/mesa-25.0.3/bin/symbols-check.py)
+Program install_megadrivers.py found: YES (/opt/pipx/venvs/meson/bin/python /home/runner/work/_temp/nvk-pilot/mesa-25.0.3/bin/install_megadrivers.py)
+Program decode.py found: YES (/home/runner/work/_temp/nvk-pilot/mesa-25.0.3/src/compiler/isaspec/decode.py)
+Program encode.py found: YES (/home/runner/work/_temp/nvk-pilot/mesa-25.0.3/src/compiler/isaspec/encode.py)
+Program bindgen found: YES (/home/runner/.cargo/bin/bindgen)
+../../_temp/nvk-pilot/mesa-25.0.3/src/compiler/rust/meson.build:96: WARNING: Project targets '>= 1.1.0' but uses feature introduced in '1.3.0': rust_abi arg in static_library.
+Run-time dependency syn found: NO  (tried pkg-config and cmake)
+Looking for a fallback subproject for the dependency syn
+Downloading syn source from https://crates.io/api/v1/crates/syn/2.0.68/download
+
+Executing subproject syn for machine: host 
+
+syn| Project name: syn
+syn| Project version: 2.0.15
+syn| Rust compiler for the host machine: /home/runner/.rustup/toolchains/nightly-2026-07-22-x86_64-unknown-linux-gnu/bin/rustc -Zunstable-options --target /home/runner/work/sexos-surculus/sexos-surculus/x86_64-sex-std.json --extern force:sex_std=/home/runner/work/_temp/nvk-pilot/rust-build/x86_64-sex-std/release/deps/libsex_std-d2f0ef526147162d.rlib -C link-arg=-fuse-ld=lld -C link-arg=-nostdlib -C link-arg=-Wl,-pie -L dependency=/home/runner/work/_temp/nvk-pilot/rust-build/release/deps -L dependency=/home/runner/work/_temp/nvk-pilot/rust-build/x86_64-sex-std/release/deps -L /home/runner/work/_temp/nvk-pilot/rust-build/x86_64-sex-std/release/deps -C linker=/usr/bin/clang -C link-arg=--target=x86_64-unknown-none-elf (rustc 1.99.0 "1.99.0-nightly")
+syn| Rust linker for the host machine: /usr/bin/clang --target=x86_64-unknown-none-elf ld.lld 18.1.3
+syn| Rust compiler for the build machine: /home/runner/.rustup/toolchains/nightly-2026-07-22-x86_64-unknown-linux-gnu/bin/rustc -C linker=cc (rustc 1.99.0 "1.99.0-nightly")
+syn| Rust linker for the build machine:  ld.bfd 2.42
+syn| Downloading unicode-ident source from https://crates.io/api/v1/crates/unicode-ident/1.0.12/download
+
+Executing subproject syn:unicode-ident for machine: host
+
+unicode-ident| Project name: unicode-ident
+unicode-ident| Project version: 1.0.6
+unicode-ident| Rust compiler for the host machine: /home/runner/.rustup/toolchains/nightly-2026-07-22-x86_64-unknown-linux-gnu/bin/rustc -Zunstable-options --target /home/runner/work/sexos-surculus/sexos-surculus/x86_64-sex-std.json --extern force:sex_std=/home/runner/work/_temp/nvk-pilot/rust-build/x86_64-sex-std/release/deps/libsex_std-d2f0ef526147162d.rlib -C link-arg=-fuse-ld=lld -C link-arg=-nostdlib -C link-arg=-Wl,-pie -L dependency=/home/runner/work/_temp/nvk-pilot/rust-build/release/deps -L dependency=/home/runner/work/_temp/nvk-pilot/rust-build/x86_64-sex-std/release/deps -L /home/runner/work/_temp/nvk-pilot/rust-build/x86_64-sex-std/release/deps -C linker=/usr/bin/clang -C link-arg=--target=x86_64-unknown-none-elf (rustc 1.99.0 "1.99.0-nightly")
+unicode-ident| Rust linker for the host machine: /usr/bin/clang --target=x86_64-unknown-none-elf ld.lld 18.1.3
+unicode-ident| Rust compiler for the build machine: /home/runner/.rustup/toolchains/nightly-2026-07-22-x86_64-unknown-linux-gnu/bin/rustc -C linker=cc (rustc 1.99.0 "1.99.0-nightly")
+unicode-ident| Rust linker for the build machine:  ld.bfd 2.42
+unicode-ident| ../../_temp/nvk-pilot/mesa-25.0.3/subprojects/unicode-ident-1.0.12/meson.build:8: WARNING: Project does not target a minimum version but uses feature introduced in '1.3.0': rust_abi arg in static_library.
+unicode-ident| Build targets in project: 36
+unicode-ident| WARNING: Project specifies no minimum version but uses features which were added in versions:
+unicode-ident| * 1.3.0: {'rust_abi arg in static_library'}
+unicode-ident| Subproject unicode-ident finished.
+
+syn| Downloading quote source from https://crates.io/api/v1/crates/quote/1.0.33/download
+
+Executing subproject syn:quote for machine: host
+
+quote| Project name: quote
+quote| Project version: 1.0.25
+quote| Rust compiler for the host machine: /home/runner/.rustup/toolchains/nightly-2026-07-22-x86_64-unknown-linux-gnu/bin/rustc -Zunstable-options --target /home/runner/work/sexos-surculus/sexos-surculus/x86_64-sex-std.json --extern force:sex_std=/home/runner/work/_temp/nvk-pilot/rust-build/x86_64-sex-std/release/deps/libsex_std-d2f0ef526147162d.rlib -C link-arg=-fuse-ld=lld -C link-arg=-nostdlib -C link-arg=-Wl,-pie -L dependency=/home/runner/work/_temp/nvk-pilot/rust-build/release/deps -L dependency=/home/runner/work/_temp/nvk-pilot/rust-build/x86_64-sex-std/release/deps -L /home/runner/work/_temp/nvk-pilot/rust-build/x86_64-sex-std/release/deps -C linker=/usr/bin/clang -C link-arg=--target=x86_64-unknown-none-elf (rustc 1.99.0 "1.99.0-nightly")
+quote| Rust linker for the host machine: /usr/bin/clang --target=x86_64-unknown-none-elf ld.lld 18.1.3
+quote| Rust compiler for the build machine: /home/runner/.rustup/toolchains/nightly-2026-07-22-x86_64-unknown-linux-gnu/bin/rustc -C linker=cc (rustc 1.99.0 "1.99.0-nightly")
+quote| Rust linker for the build machine:  ld.bfd 2.42
+quote| Downloading proc-macro2 source from https://crates.io/api/v1/crates/proc-macro2/1.0.86/download
+
+Executing subproject syn:quote:proc-macro2 for machine: host
+
+proc-macro2| Project name: proc-macro2
+proc-macro2| Project version: 1.0.56
+proc-macro2| Rust compiler for the host machine: /home/runner/.rustup/toolchains/nightly-2026-07-22-x86_64-unknown-linux-gnu/bin/rustc -Zunstable-options --target /home/runner/work/sexos-surculus/sexos-surculus/x86_64-sex-std.json --extern force:sex_std=/home/runner/work/_temp/nvk-pilot/rust-build/x86_64-sex-std/release/deps/libsex_std-d2f0ef526147162d.rlib -C link-arg=-fuse-ld=lld -C link-arg=-nostdlib -C link-arg=-Wl,-pie -L dependency=/home/runner/work/_temp/nvk-pilot/rust-build/release/deps -L dependency=/home/runner/work/_temp/nvk-pilot/rust-build/x86_64-sex-std/release/deps -L /home/runner/work/_temp/nvk-pilot/rust-build/x86_64-sex-std/release/deps -C linker=/usr/bin/clang -C link-arg=--target=x86_64-unknown-none-elf (rustc 1.99.0 "1.99.0-nightly")
+proc-macro2| Rust linker for the host machine: /usr/bin/clang --target=x86_64-unknown-none-elf ld.lld 18.1.3
+proc-macro2| Rust compiler for the build machine: /home/runner/.rustup/toolchains/nightly-2026-07-22-x86_64-unknown-linux-gnu/bin/rustc -C linker=cc (rustc 1.99.0 "1.99.0-nightly")
+proc-macro2| Rust linker for the build machine:  ld.bfd 2.42
+proc-macro2| ../../_temp/nvk-pilot/mesa-25.0.3/subprojects/proc-macro2-1.0.86/meson.build:56: WARNING: Project does not target a minimum version but uses feature introduced in '1.3.0': rust_abi arg in static_library.
+proc-macro2| Build targets in project: 37
+proc-macro2| WARNING: Project specifies no minimum version but uses features which were added in versions:
+proc-macro2| * 1.3.0: {'rust_abi arg in static_library'}
+proc-macro2| Subproject proc-macro2 finished.
+
+quote| ../../_temp/nvk-pilot/mesa-25.0.3/subprojects/quote-1.0.33/meson.build:24: WARNING: Project does not target a minimum version but uses feature introduced in '1.3.0': rust_abi arg in static_library.
+quote| Build targets in project: 38
+quote| WARNING: Project specifies no minimum version but uses features which were added in versions:
+quote| * 1.3.0: {'rust_abi arg in static_library'}
+quote| Subproject quote finished.
+
+syn| ../../_temp/nvk-pilot/mesa-25.0.3/subprojects/syn-2.0.68/meson.build:38: WARNING: Project does not target a minimum version but uses feature introduced in '1.3.0': rust_abi arg in static_library.
+syn| Build targets in project: 39
+syn| WARNING: Project specifies no minimum version but uses features which were added in versions:
+syn| * 1.3.0: {'rust_abi arg in static_library'}
+syn| Subproject syn finished.
+
+Dependency syn for host machine from subproject subprojects/syn-2.0.68 found: YES 2.0.15
+../../_temp/nvk-pilot/mesa-25.0.3/src/compiler/rust/meson.build:131: WARNING: Project targets '>= 1.1.0' but uses feature introduced in '1.3.0': rust_abi arg in static_library.
+../../_temp/nvk-pilot/mesa-25.0.3/src/nouveau/headers/meson.build:139: WARNING: Project targets '>= 1.1.0' but uses feature introduced in '1.3.0': rust_abi arg in static_library.
+../../_temp/nvk-pilot/mesa-25.0.3/src/nouveau/headers/meson.build:150: WARNING: Project targets '>= 1.1.0' but uses feature introduced in '1.3.0': rust_abi arg in static_library.
+Run-time dependency paste found: NO  (tried pkg-config and cmake)
+Looking for a fallback subproject for the dependency paste
+Downloading paste source from https://crates.io/api/v1/crates/paste/1.0.14/download
+
+Executing subproject paste for machine: host 
+
+paste| Project name: paste
+paste| Project version: 1.0.14
+paste| Rust compiler for the host machine: /home/runner/.rustup/toolchains/nightly-2026-07-22-x86_64-unknown-linux-gnu/bin/rustc -Zunstable-options --target /home/runner/work/sexos-surculus/sexos-surculus/x86_64-sex-std.json --extern force:sex_std=/home/runner/work/_temp/nvk-pilot/rust-build/x86_64-sex-std/release/deps/libsex_std-d2f0ef526147162d.rlib -C link-arg=-fuse-ld=lld -C link-arg=-nostdlib -C link-arg=-Wl,-pie -L dependency=/home/runner/work/_temp/nvk-pilot/rust-build/release/deps -L dependency=/home/runner/work/_temp/nvk-pilot/rust-build/x86_64-sex-std/release/deps -L /home/runner/work/_temp/nvk-pilot/rust-build/x86_64-sex-std/release/deps -C linker=/usr/bin/clang -C link-arg=--target=x86_64-unknown-none-elf (rustc 1.99.0 "1.99.0-nightly")
+paste| Rust linker for the host machine: /usr/bin/clang --target=x86_64-unknown-none-elf ld.lld 18.1.3
+paste| Rust compiler for the build machine: /home/runner/.rustup/toolchains/nightly-2026-07-22-x86_64-unknown-linux-gnu/bin/rustc -C linker=cc (rustc 1.99.0 "1.99.0-nightly")
+paste| Rust linker for the build machine:  ld.bfd 2.42
+paste| ../../_temp/nvk-pilot/mesa-25.0.3/subprojects/paste-1.0.14/meson.build:8: WARNING: add_languages is missing native:, assuming languages are wanted for both host and build.
+paste| ../../_temp/nvk-pilot/mesa-25.0.3/subprojects/paste-1.0.14/meson.build:11: WARNING: Project does not target a minimum version but uses feature introduced in '1.3.0': rust.proc_macro.
+paste| Build targets in project: 172
+paste| WARNING: Project specifies no minimum version but uses features which were added in versions:
+paste| * 1.3.0: {'rust.proc_macro'}
+paste| Subproject paste finished.
+
+Dependency paste for host machine from subproject subprojects/paste-1.0.14 found: YES 1.0.14
+../../_temp/nvk-pilot/mesa-25.0.3/src/nouveau/compiler/meson.build:39: WARNING: Project targets '>= 1.1.0' but uses feature introduced in '1.3.0': rust_abi arg in static_library.
+../../_temp/nvk-pilot/mesa-25.0.3/src/nouveau/compiler/meson.build:51: WARNING: Project targets '>= 1.1.0' but uses feature introduced in '1.3.0': rust_abi arg in static_library.
+../../_temp/nvk-pilot/mesa-25.0.3/src/nouveau/compiler/meson.build:95: WARNING: Project targets '>= 1.1.0' but uses feature introduced in '1.3.0': rust_abi arg in static_library.
+../../_temp/nvk-pilot/mesa-25.0.3/src/nouveau/compiler/meson.build:105: WARNING: Project targets '>= 1.1.0' but uses feature introduced in '1.3.0': rust.proc_macro.
+../../_temp/nvk-pilot/mesa-25.0.3/src/nouveau/compiler/meson.build:111: WARNING: Project targets '>= 1.1.0' but uses feature introduced in '1.3.0': rust_abi arg in static_library.
+Program cbindgen found: YES 0.28.0 0.28.0 (/home/runner/.cargo/bin/cbindgen)
+Dependency paste for host machine found: YES 1.0.14 (cached)
+../../_temp/nvk-pilot/mesa-25.0.3/src/nouveau/nil/meson.build:85: WARNING: Project targets '>= 1.1.0' but uses feature introduced in '1.3.0': rust_abi arg in static_library.
+../../_temp/nvk-pilot/mesa-25.0.3/src/nouveau/nil/meson.build:92: WARNING: Project targets '>= 1.1.0' but uses feature introduced in '1.3.0': rust_abi arg in static_library.
+Program sphinx-build skipped: feature html-docs disabled
+Build targets in project: 196
+WARNING: Project specifies a minimum meson_version '>= 1.1.0' but uses features which were added in newer versions:
+ * 1.3.0: {'rust.proc_macro', 'rust_abi arg in static_library'}
+
+mesa 25.0.3
+
+  Directories
+    prefix           : /usr/local
+    libdir           : lib
+    includedir       : include
+
+  Common C and C++ arguments
+    c_cpp_args       :
+
+  OpenGL
+    OpenGL           : NO
+    ES1              : NO
+    ES2              : NO
+    Shared glapi     : NO
+    GLVND            : NO
+
+  DRI
+    Platform         : none
+    Driver dir       : /usr/local/lib/dri
+
+  GLX
+    Enabled          : NO
+    Provider         : None
+
+  EGL
+    Enabled          : NO
+
+  GBM
+    Enabled          : NO
+
+  Vulkan
+    Drivers          : nouveau
+    Platforms        :
+    ICD dir          : share/vulkan/icd.d
+    Intel Ray tracing: NO
+
+  Video
+    Codecs           : av1dec av1enc vp9dec
+    APIs             : vulkan
+
+  LLVM
+    Enabled          : NO
+
+  Gallium
+    Enabled          : NO
+
+  Perfetto
+    Enabled          : NO
+
+  Teflon (TensorFlow Lite delegate)
+    Enabled          : NO
+
+  Subprojects (for host machine)
+    paste            : YES 3 warnings
+    proc-macro2      : YES 2 warnings (from syn => quote)
+    quote            : YES 2 warnings (from syn)
+    syn              : YES 2 warnings
+    unicode-ident    : YES 2 warnings (from syn)
+
+  User defined options
+    Cross files      : /home/runner/work/_temp/nvk-pilot/sexos.ini
+    Native files     : /home/runner/work/_temp/nvk-pilot/native.ini
+    build-tests      : false
+    egl              : disabled
+    expat            : disabled
+    gallium-drivers  : []
+    gbm              : disabled
+    gles1            : disabled
+    gles2            : disabled
+    glx              : disabled
+    llvm             : disabled
+    opengl           : false
+    platforms        : []
+    shader-cache     : disabled
+    vulkan-drivers   : nouveau
+    wrap_mode        : default
+    xmlconfig        : disabled
+    zlib             : disabled
+    zstd             : disabled
+
+Found ninja-1.13.2 at /usr/local/bin/ninja
+WARNING: Cross file does not specify strip binary, result will not be stripped.
+WARNING: Cross file does not specify strip binary, result will not be stripped.
+WARNING: Cross file does not specify strip binary, result will not be stripped.
+WARNING: Cross file does not specify strip binary, result will not be stripped.

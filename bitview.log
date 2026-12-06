@@ -1,0 +1,148 @@
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded bit_field v0.10.3
+  Downloaded adler2 v2.0.1
+  Downloaded arrayvec v0.7.8
+  Downloaded bitflags v2.13.1
+  Downloaded allocator-api2 v0.4.0
+  Downloaded volatile v0.4.6
+  Downloaded psl-types v2.0.11
+  Downloaded core_maths v0.1.1
+  Downloaded const_fn v0.4.12
+  Downloaded scopeguard v1.2.0
+  Downloaded rustversion v1.0.23
+  Downloaded zeroize v1.9.1
+  Downloaded lock_api v0.4.14
+  Downloaded simd-adler32 v0.3.10
+  Downloaded zune-inflate v0.2.54
+  Downloaded vte v0.15.0
+  Downloaded spin v0.9.9
+  Downloaded miniz_oxide v0.8.9
+  Downloaded talc v5.1.1
+  Downloaded memchr v2.8.3
+  Downloaded x86_64 v0.15.5
+  Downloaded libm v0.2.16
+  Downloaded ttf-parser v0.25.1
+  Downloaded psl v2.1.249
+  Downloaded regex-syntax v0.8.11
+  Downloaded regex-automata v0.4.18
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded cfg-if v1.0.4
+  Downloaded foldhash v0.2.0
+  Downloaded rustc-literal-escaper v0.0.8
+  Downloaded rustc-demangle v0.1.28
+  Downloaded getopts v0.2.24
+  Downloaded hermit-abi v0.5.2
+  Downloaded hashbrown v0.17.1
+  Downloaded libc v0.2.185
+   Compiling compiler_builtins v0.1.160 (/home/runner/work/_temp/nvk-pilot/std-src/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (/home/runner/work/_temp/nvk-pilot/std-src/library/core)
+   Compiling libc v0.2.185
+   Compiling std v0.0.0 (/home/runner/work/_temp/nvk-pilot/std-src/library/std)
+   Compiling libm v0.2.16
+   Compiling rustversion v1.0.23
+   Compiling const_fn v0.4.12
+   Compiling sex-pdx v0.1.0 (/home/runner/work/sexos-surculus/sexos-surculus/crates/sex-pdx)
+   Compiling sex-std v0.1.0 (/home/runner/work/sexos-surculus/sexos-surculus/crates/sex-std)
+   Compiling rustc-std-workspace-core v1.99.0 (/home/runner/work/_temp/nvk-pilot/std-src/library/rustc-std-workspace-core)
+   Compiling alloc v0.0.0 (/home/runner/work/_temp/nvk-pilot/std-src/library/alloc)
+   Compiling unwind v0.0.0 (/home/runner/work/_temp/nvk-pilot/std-src/library/unwind)
+   Compiling rustc-demangle v0.1.28
+   Compiling panic_abort v0.0.0 (/home/runner/work/_temp/nvk-pilot/std-src/library/panic_abort)
+   Compiling cfg-if v1.0.4
+   Compiling rustc-literal-escaper v0.0.8
+   Compiling rustc-std-workspace-alloc v1.99.0 (/home/runner/work/_temp/nvk-pilot/std-src/library/rustc-std-workspace-alloc)
+   Compiling panic_unwind v0.0.0 (/home/runner/work/_temp/nvk-pilot/std-src/library/panic_unwind)
+   Compiling hashbrown v0.17.1
+   Compiling std_detect v0.1.5 (/home/runner/work/_temp/nvk-pilot/std-src/library/std_detect)
+   Compiling hermit-abi v0.5.2
+   Compiling proc_macro v0.0.0 (/home/runner/work/_temp/nvk-pilot/std-src/library/proc_macro)
+   Compiling scopeguard v1.2.0
+   Compiling lock_api v0.4.14
+   Compiling psl-types v2.0.11
+   Compiling simd-adler32 v0.3.10
+   Compiling volatile v0.4.6
+   Compiling bitflags v2.13.1
+   Compiling bit_field v0.10.3
+   Compiling x86_64 v0.15.5
+   Compiling core_maths v0.1.1
+   Compiling ttf-parser v0.25.1
+   Compiling zune-inflate v0.2.54
+   Compiling psl v2.1.249
+   Compiling sex-font v0.1.0 (/home/runner/work/sexos-surculus/sexos-surculus/crates/sex-font)
+   Compiling spin v0.9.9
+   Compiling sex-net-config v0.1.0 (/home/runner/work/sexos-surculus/sexos-surculus/crates/sex-net-config)
+   Compiling sex-trust-config v0.1.0 (/home/runner/work/sexos-surculus/sexos-surculus/crates/sex-trust-config)
+   Compiling sex-spell v0.1.0 (/home/runner/work/sexos-surculus/sexos-surculus/crates/sex-spell)
+   Compiling allocator-api2 v0.4.0
+   Compiling sex-config v0.1.0 (/home/runner/work/sexos-surculus/sexos-surculus/crates/sex-config)
+   Compiling talc v5.1.1
+   Compiling sex-textedit v0.1.0 (/home/runner/work/sexos-surculus/sexos-surculus/crates/sex-textedit)
+   Compiling sex-theme v0.1.0 (/home/runner/work/sexos-surculus/sexos-surculus/crates/sex-theme)
+   Compiling regex-syntax v0.8.11
+   Compiling sex-fetch v0.1.0 (/home/runner/work/sexos-surculus/sexos-surculus/crates/sex-fetch)
+   Compiling memchr v2.8.3
+warning: unused variable: `status`
+   --> /home/runner/work/sexos-surculus/sexos-surculus/crates/sex-pdx/src/app_lifecycle.rs:115:10
+    |
+115 |     let (status,task): (u64,u64);
+    |          ^^^^^^
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+help: you might have meant to pattern match on the similarly named constant `STATUS`
+    |
+115 -     let (status,task): (u64,u64);
+115 +     let (network_time::STATUS,task): (u64,u64);
+    |
+help: if this is intentional, prefix it with an underscore
+    |
+115 |     let (_status,task): (u64,u64);
+    |          +
+
+warning: unused variable: `task`
+   --> /home/runner/work/sexos-surculus/sexos-surculus/crates/sex-pdx/src/app_lifecycle.rs:115:17
+    |
+115 |     let (status,task): (u64,u64);
+    |                 ^^^^ help: if this is intentional, prefix it with an underscore: `_task`
+
+   Compiling arrayvec v0.7.8
+   Compiling zeroize v1.9.1
+   Compiling adler2 v2.0.1
+   Compiling miniz_oxide v0.8.9
+   Compiling vte v0.15.0
+   Compiling regex-automata v0.4.18
+   Compiling sex-app v0.1.0 (/home/runner/work/sexos-surculus/sexos-surculus/crates/sex-app)
+warning: unnecessary parentheses around assigned value
+   --> /home/runner/work/sexos-surculus/sexos-surculus/crates/sex-app/src/text_field.rs:855:24
+    |
+855 |                 pen += (if gn == 0 { gf.kerning(p, id, size) } else { 0 });
+    |                        ^                                                 ^
+    |
+    = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+    |
+855 -                 pen += (if gn == 0 { gf.kerning(p, id, size) } else { 0 });
+855 +                 pen += if gn == 0 { gf.kerning(p, id, size) } else { 0 };
+    |
+
+warning: unnecessary parentheses around assigned value
+   --> /home/runner/work/sexos-surculus/sexos-surculus/crates/sex-app/src/text_field.rs:905:24
+    |
+905 |                 pen += (if gn == 0 { gf.kerning(p, id, size) } else { 0 });
+    |                        ^                                                 ^
+    |
+help: remove these parentheses
+    |
+905 -                 pen += (if gn == 0 { gf.kerning(p, id, size) } else { 0 });
+905 +                 pen += if gn == 0 { gf.kerning(p, id, size) } else { 0 };
+    |
+
+warning: `sex-pdx` (lib) generated 2 warnings (run `cargo fix --lib -p sex-pdx` to apply 2 suggestions)
+   Compiling sex-shape v0.1.0 (/home/runner/work/sexos-surculus/sexos-surculus/crates/sex-shape)
+   Compiling sex-vt v0.1.0 (/home/runner/work/sexos-surculus/sexos-surculus/crates/sex-vt)
+   Compiling sex-libc v0.1.0 (/home/runner/work/sexos-surculus/sexos-surculus/crates/sex-libc)
+warning: `sex-app` (lib) generated 2 warnings (run `cargo fix --lib -p sex-app` to apply 2 suggestions)
+   Compiling bitview v0.0.0 (/home/runner/work/_temp/nvk-pilot/bitview)
+   Compiling sexos_mesa_crt v0.0.0 (/home/runner/work/_temp/nvk-pilot/crt)
+    Finished `release` profile [optimized] target(s) in 47.47s
