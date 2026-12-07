@@ -33,5 +33,5 @@ jobs:
             *) echo "unknown command $cmd"; exit 1 ;;
           esac
         done < QUEUE_COMMANDS
-        gh api graphql -f query='{repository(owner:"Xaebia",name:"sexos"){mergeQueue(branch:"master"){entries(first:20){nodes{position state pullRequest{number}}}}}}' \
+        gh api graphql -f query='{repository(owner:"Xaebia",name:"sexos"){mergeQueue(branch:"master"){entries(first:100){nodes{position state pullRequest{number}}}}}}' \
           --jq '.data.repository.mergeQueue.entries.nodes[]|"\(.position) #\(.pullRequest.number) \(.state)"'
