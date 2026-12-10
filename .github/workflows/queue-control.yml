@@ -20,7 +20,7 @@ jobs:
       run: |
         set -euo pipefail
         id_of() { gh api "repos/Xaebia/sexos/pulls/$1" --jq .node_id; }
-        q() { gh api graphql -f query="$1" -f id="$2" ${3:+-F jump=$3}; }
+        q() { gh api graphql -f query="$1" -f id="$2" ${3:+-F jump=$3} </dev/null; }
         while read -r cmd n; do
           [ -n "${cmd:-}" ] && [ "${cmd#\#}" = "$cmd" ] || continue
           id=$(id_of "$n"); echo "== $cmd #$n ($id)"
@@ -34,4 +34,4 @@ jobs:
           esac
         done < QUEUE_COMMANDS
         gh api graphql -f query='{repository(owner:"Xaebia",name:"sexos"){mergeQueue(branch:"master"){entries(first:100){nodes{position state pullRequest{number}}}}}}' \
-          --jq '.data.repository.mergeQueue.entries.nodes[]|"\(.position) #\(.pullRequest.number) \(.state)"'
+          --jq '.data.repository.mergeQueue.entries.nodes[]|"\(.position) #\(.pullRequest.number // "?") \(.state)"'
