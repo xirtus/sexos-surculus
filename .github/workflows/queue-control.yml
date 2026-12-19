@@ -23,13 +23,19 @@ jobs:
         q() { gh api graphql -f query="$1" -f id="$2" ${3:+-F jump=$3} </dev/null; }
         while read -r cmd n; do
           [ -n "${cmd:-}" ] && [ "${cmd#\#}" = "$cmd" ] || continue
-          id=$(id_of "$n"); echo "== $cmd #$n ($id)"
+          if [ "$cmd" = timeout ]; then id=""; echo "== timeout $n"; else id=$(id_of "$n"); echo "== $cmd #$n ($id)"; fi
           case "$cmd" in
             dequeue) q 'mutation($id:ID!){dequeuePullRequest(input:{id:$id}){mergeQueueEntry{id}}}' "$id" || true ;;
             enqueue) q 'mutation($id:ID!){enqueuePullRequest(input:{pullRequestId:$id}){mergeQueueEntry{position}}}' "$id" ;;
             jump)    q 'mutation($id:ID!){dequeuePullRequest(input:{id:$id}){mergeQueueEntry{id}}}' "$id" || true
                      sleep 5
                      q 'mutation($id:ID!,$jump:Boolean){enqueuePullRequest(input:{pullRequestId:$id,jump:$jump}){mergeQueueEntry{position}}}' "$id" true ;;
+            timeout) # merge-queue check timeout in minutes (ruleset "master merge queue")
+                     rs=27375734
+                     gh api "repos/Xaebia/sexos/rulesets/$rs" </dev/null \
+                       | jq --argjson t "$n" '{name,target,enforcement,conditions,bypass_actors,rules:(.rules|map(if .type=="merge_queue" then .parameters.check_response_timeout_minutes=$t else . end))}' > /tmp/rs.json
+                     gh api -X PUT "repos/Xaebia/sexos/rulesets/$rs" --input /tmp/rs.json </dev/null \
+                       --jq '.rules[]|select(.type=="merge_queue")|"merge queue timeout now \(.parameters.check_response_timeout_minutes) min"' ;;
             *) echo "unknown command $cmd"; exit 1 ;;
           esac
         done < QUEUE_COMMANDS
