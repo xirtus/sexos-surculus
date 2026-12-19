@@ -1,0 +1,264 @@
+ninja: Entering directory `/home/runner/work/_temp/nvk-pilot/mesa-build'
+[1/184] Generating src/git_sha1.h with a custom command
+[2/182] Generating src/nouveau/nil/nil_format_table with a custom command
+[3/182] Generating src/util/driconf_static.h with a custom command
+[4/182] Compiling C object src/nouveau/headers/libnvidia_headers_c.a.p/meson-generated_.._nv_push_cl906f.c.o
+[5/182] Compiling C object src/nouveau/headers/libnvidia_headers_c.a.p/meson-generated_.._nv_push_cl90b5.c.o
+[6/182] Compiling C object src/nouveau/headers/libnvidia_headers_c.a.p/meson-generated_.._nv_push_cl9039.c.o
+[7/182] Compiling C object src/nouveau/headers/libnvidia_headers_c.a.p/meson-generated_.._nv_push_cla040.c.o
+[8/182] Compiling C object src/nouveau/headers/libnvidia_headers_c.a.p/meson-generated_.._nv_push_cl902d.c.o
+[9/182] Compiling C object src/nouveau/headers/libnvidia_headers_c.a.p/meson-generated_.._nv_push_cla0b5.c.o
+[10/182] Compiling C object src/nouveau/headers/libnvidia_headers_c.a.p/meson-generated_.._nv_push_cl90c0.c.o
+[11/182] Compiling C object src/nouveau/headers/libnvidia_headers_c.a.p/meson-generated_.._nv_push_cla140.c.o
+[12/182] Compiling C object src/nouveau/headers/libnvidia_headers_c.a.p/meson-generated_.._nv_push_cl9097.c.o
+[13/182] Compiling C object src/nouveau/headers/libnvidia_headers_c.a.p/meson-generated_.._nv_push_clb0c0.c.o
+[14/182] Compiling C object src/nouveau/headers/libnvidia_headers_c.a.p/meson-generated_.._nv_push_cla097.c.o
+[15/182] Compiling C object src/nouveau/headers/libnvidia_headers_c.a.p/meson-generated_.._nv_push_clb1c0.c.o
+[16/182] Compiling C object src/nouveau/headers/libnvidia_headers_c.a.p/meson-generated_.._nv_push_cla297.c.o
+[17/182] Compiling C object src/nouveau/headers/libnvidia_headers_c.a.p/meson-generated_.._nv_push_clb097.c.o
+[18/182] Compiling C object src/nouveau/headers/libnvidia_headers_c.a.p/meson-generated_.._nv_push_clc1b5.c.o
+[19/182] Compiling C object src/nouveau/headers/libnvidia_headers_c.a.p/meson-generated_.._nv_push_cla0c0.c.o
+[20/182] Compiling C object src/nouveau/headers/libnvidia_headers_c.a.p/meson-generated_.._nv_push_clc0c0.c.o
+[21/182] Compiling C object src/nouveau/headers/libnvidia_headers_c.a.p/meson-generated_.._nv_push_clc3c0.c.o
+[22/182] Compiling C object src/nouveau/headers/libnvidia_headers_c.a.p/meson-generated_.._nv_push_clb197.c.o
+[23/182] Compiling C object src/nouveau/headers/libnvidia_headers_c.a.p/meson-generated_.._nv_push_clc5c0.c.o
+[24/182] Compiling C object src/nouveau/headers/libnvidia_headers_c.a.p/meson-generated_.._nv_push_clc097.c.o
+[25/182] Compiling C object src/nouveau/headers/libnvidia_headers_c.a.p/meson-generated_.._nv_push_clc397.c.o
+[26/182] Compiling C object src/nouveau/headers/libnvidia_headers_c.a.p/meson-generated_.._nv_push_clc6c0.c.o
+[27/182] Compiling C object src/nouveau/headers/libnvidia_headers_c.a.p/meson-generated_.._nv_push_clc7c0.c.o
+[28/182] Compiling C object src/nouveau/headers/libnvidia_headers_c.a.p/meson-generated_.._nv_push_clc597.c.o
+[29/182] Generating src/nouveau/compiler/nak_nir_algebraic.c with a custom command
+[30/182] Compiling C object src/nouveau/nil/liblibnil_format_table.a.p/meson-generated_.._nil_format_table.c.o
+[31/182] Compiling C object src/nouveau/headers/libnvidia_headers_c.a.p/nv_push.c.o
+[32/182] Compiling C object src/nouveau/nil/liblibnil_format_table.a.p/meson-generated_.._.._headers_nv_push_cl902d.c.o
+[33/182] Compiling C object src/nouveau/headers/libnvidia_headers_c.a.p/meson-generated_.._nv_push_clc697.c.o
+[34/182] Compiling C object src/nouveau/nil/liblibnil_format_table.a.p/meson-generated_.._.._headers_nv_push_cl906f.c.o
+[35/182] Compiling C object src/nouveau/nil/liblibnil_format_table.a.p/meson-generated_.._.._headers_nv_push_cl90b5.c.o
+[36/182] Compiling C object src/nouveau/nil/liblibnil_format_table.a.p/meson-generated_.._.._headers_nv_push_cl9039.c.o
+[37/182] Compiling C object src/nouveau/nil/liblibnil_format_table.a.p/meson-generated_.._.._headers_nv_push_cla040.c.o
+[38/182] Compiling C object src/nouveau/nil/liblibnil_format_table.a.p/meson-generated_.._.._headers_nv_push_cla0b5.c.o
+[39/182] Compiling C object src/nouveau/headers/libnvidia_headers_c.a.p/meson-generated_.._nv_push_clc797.c.o
+[40/182] Compiling C object src/nouveau/nil/liblibnil_format_table.a.p/meson-generated_.._.._headers_nv_push_cl90c0.c.o
+[41/182] Compiling C object src/nouveau/nil/liblibnil_format_table.a.p/meson-generated_.._.._headers_nv_push_cla140.c.o
+[42/182] Compiling C object src/nouveau/nil/liblibnil_format_table.a.p/meson-generated_.._.._headers_nv_push_cl9097.c.o
+[43/182] Compiling C object src/nouveau/nil/liblibnil_format_table.a.p/meson-generated_.._.._headers_nv_push_clb0c0.c.o
+[44/182] Compiling C object src/nouveau/nil/liblibnil_format_table.a.p/meson-generated_.._.._headers_nv_push_cla097.c.o
+[45/182] Compiling C object src/nouveau/nil/liblibnil_format_table.a.p/meson-generated_.._.._headers_nv_push_clb1c0.c.o
+[46/182] Compiling C object src/nouveau/nil/liblibnil_format_table.a.p/meson-generated_.._.._headers_nv_push_cla297.c.o
+[47/182] Compiling C object src/nouveau/nil/liblibnil_format_table.a.p/meson-generated_.._.._headers_nv_push_clb097.c.o
+[48/182] Compiling C object src/nouveau/nil/liblibnil_format_table.a.p/meson-generated_.._.._headers_nv_push_clc1b5.c.o
+[49/182] Compiling C object src/nouveau/nil/liblibnil_format_table.a.p/meson-generated_.._.._headers_nv_push_cla0c0.c.o
+[50/182] Compiling C object src/nouveau/nil/liblibnil_format_table.a.p/meson-generated_.._.._headers_nv_push_clc0c0.c.o
+[51/182] Compiling C object src/nouveau/nil/liblibnil_format_table.a.p/meson-generated_.._.._headers_nv_push_clc3c0.c.o
+[52/182] Compiling C object src/nouveau/nil/liblibnil_format_table.a.p/meson-generated_.._.._headers_nv_push_clb197.c.o
+[53/182] Compiling C object src/nouveau/nil/liblibnil_format_table.a.p/meson-generated_.._.._headers_nv_push_clc5c0.c.o
+[54/182] Compiling C object src/nouveau/nil/liblibnil_format_table.a.p/meson-generated_.._.._headers_nv_push_clc097.c.o
+[55/182] Compiling C object src/nouveau/nil/liblibnil_format_table.a.p/meson-generated_.._.._headers_nv_push_clc6c0.c.o
+[56/182] Compiling C object src/nouveau/nil/liblibnil_format_table.a.p/meson-generated_.._.._headers_nv_push_clc397.c.o
+[57/182] Compiling C object src/nouveau/nil/liblibnil_format_table.a.p/meson-generated_.._.._headers_nv_push_clc7c0.c.o
+[58/182] Compiling C object src/nouveau/nil/liblibnil_format_table.a.p/meson-generated_.._.._headers_nv_push_clc597.c.o
+[59/182] Generating bindings for Rust src/nouveau/nil/rustmod-bindgen-nil_bindings.h
+[60/182] Linking static target src/nouveau/headers/libnvidia_headers_c.a
+[61/182] Compiling C object src/util/libxmlconfig.a.p/xmlconfig.c.o
+[62/182] Compiling C object src/nouveau/compiler/libnak.a.p/meson-generated_.._nak_nir_algebraic.c.o
+[63/182] Compiling C object src/nouveau/nil/liblibnil_format_table.a.p/meson-generated_.._.._headers_nv_push_clc697.c.o
+[64/182] Compiling C object src/nouveau/compiler/libnak.a.p/meson-generated_.._.._headers_nv_push_cl902d.c.o
+[65/182] Compiling C object src/nouveau/compiler/libnak.a.p/meson-generated_.._.._headers_nv_push_cl9039.c.o
+[66/182] Compiling C object src/nouveau/compiler/libnak.a.p/meson-generated_.._.._headers_nv_push_cl906f.c.o
+[67/182] Compiling C object src/nouveau/compiler/libnak.a.p/meson-generated_.._.._headers_nv_push_cl90b5.c.o
+[68/182] Compiling C object src/nouveau/compiler/libnak.a.p/meson-generated_.._.._headers_nv_push_cla040.c.o
+[69/182] Compiling C object src/nouveau/compiler/libnak.a.p/meson-generated_.._.._headers_nv_push_cla0b5.c.o
+[70/182] Compiling C object src/nouveau/compiler/libnak.a.p/meson-generated_.._.._headers_nv_push_cl90c0.c.o
+[71/182] Compiling C object src/nouveau/compiler/libnak.a.p/meson-generated_.._.._headers_nv_push_cla140.c.o
+[72/182] Compiling C object src/nouveau/nil/liblibnil_format_table.a.p/meson-generated_.._.._headers_nv_push_clc797.c.o
+[73/182] Compiling C object src/nouveau/compiler/libnak.a.p/meson-generated_.._.._headers_nv_push_cl9097.c.o
+[74/182] Compiling C object src/nouveau/compiler/libnak.a.p/meson-generated_.._.._headers_nv_push_clb0c0.c.o
+[75/182] Compiling C object src/nouveau/compiler/libnak.a.p/meson-generated_.._.._headers_nv_push_cla097.c.o
+[76/182] Compiling C object src/nouveau/compiler/libnak.a.p/meson-generated_.._.._headers_nv_push_clb1c0.c.o
+[77/182] Compiling C object src/nouveau/compiler/libnak.a.p/meson-generated_.._.._headers_nv_push_cla297.c.o
+[78/182] Compiling C object src/nouveau/compiler/libnak.a.p/meson-generated_.._.._headers_nv_push_clb097.c.o
+[79/182] Compiling C object src/nouveau/compiler/libnak.a.p/meson-generated_.._.._headers_nv_push_clc1b5.c.o
+[80/182] Compiling C object src/nouveau/compiler/libnak.a.p/meson-generated_.._.._headers_nv_push_cla0c0.c.o
+[81/182] Compiling C object src/nouveau/compiler/libnak.a.p/meson-generated_.._.._headers_nv_push_clc0c0.c.o
+[82/182] Compiling C object src/nouveau/compiler/libnak.a.p/meson-generated_.._.._headers_nv_push_clc3c0.c.o
+[83/182] Compiling C object src/nouveau/compiler/libnak.a.p/meson-generated_.._.._headers_nv_push_clb197.c.o
+[84/182] Compiling C object src/nouveau/compiler/libnak.a.p/meson-generated_.._.._headers_nv_push_clc5c0.c.o
+[85/182] Compiling C object src/nouveau/compiler/libnak.a.p/meson-generated_.._.._headers_nv_push_clc097.c.o
+[86/182] Compiling C object src/nouveau/compiler/libnak.a.p/meson-generated_.._.._headers_nv_push_clc6c0.c.o
+[87/182] Compiling C object src/nouveau/compiler/libnak.a.p/meson-generated_.._.._headers_nv_push_clc397.c.o
+[88/182] Compiling C object src/nouveau/compiler/libnak.a.p/meson-generated_.._.._headers_nv_push_clc7c0.c.o
+[89/182] Compiling C object src/nouveau/compiler/libnak.a.p/meson-generated_.._.._headers_nv_push_clc597.c.o
+[90/182] Compiling C object src/nouveau/compiler/libnak.a.p/nak_nir_lower_cf.c.o
+[91/182] Compiling C object src/nouveau/compiler/libnak.a.p/meson-generated_.._.._headers_nv_push_clc697.c.o
+[92/182] Compiling C object src/nouveau/compiler/libnak.a.p/nak_nir_lower_fs_inputs.c.o
+[93/182] Compiling C object src/nouveau/compiler/libnak.a.p/nak_nir_lower_gs_intrinsics.c.o
+[94/182] Compiling C object src/nouveau/compiler/libnak.a.p/nak_nir.c.o
+[95/182] Compiling C object src/nouveau/compiler/libnak.a.p/meson-generated_.._.._headers_nv_push_clc797.c.o
+[96/182] Compiling C object src/nouveau/compiler/libnak.a.p/nak_nir_lower_non_uniform_ldcx.c.o
+[97/182] Compiling C object src/nouveau/compiler/libnak.a.p/nak_nir_lower_scan_reduce.c.o
+[98/182] Compiling C object src/nouveau/compiler/libnak.a.p/nak_nir_mark_lcssa_invariants.c.o
+[99/182] Compiling C object src/nouveau/compiler/libnak.a.p/nak_nir_split_64bit_conversions.c.o
+[100/182] Compiling C object src/nouveau/compiler/libnak.a.p/nak_nir_lower_tex.c.o
+[101/182] Compiling C object src/nouveau/compiler/libnak.a.p/nak_nir_lower_vtg_io.c.o
+[102/182] Compiling C++ object src/nouveau/codegen/libnouveau_codegen.a.p/nv50_ir_build_util.cpp.o
+[103/182] Compiling C++ object src/nouveau/codegen/libnouveau_codegen.a.p/nv50_ir_bb.cpp.o
+[104/182] Compiling C++ object src/nouveau/codegen/libnouveau_codegen.a.p/nv50_ir_emit_nv50.cpp.o
+[105/182] Compiling C++ object src/nouveau/codegen/libnouveau_codegen.a.p/nv50_ir.cpp.o
+[106/182] Compiling C++ object src/nouveau/codegen/libnouveau_codegen.a.p/nv50_ir_lowering_helper.cpp.o
+[107/182] Compiling C++ object src/nouveau/codegen/libnouveau_codegen.a.p/nv50_ir_graph.cpp.o
+[108/182] Compiling C++ object src/nouveau/codegen/libnouveau_codegen.a.p/nv50_ir_print.cpp.o
+[109/182] Compiling C++ object src/nouveau/codegen/libnouveau_codegen.a.p/nv50_ir_lowering_nv50.cpp.o
+[110/182] Compiling C++ object src/nouveau/codegen/libnouveau_codegen.a.p/nv50_ir_from_nir.cpp.o
+../mesa-25.0.3/src/nouveau/codegen/nv50_ir_from_nir.cpp:65:44: warning: mixture of designated and non-designated initializers in the same initializer list is a C99 extension [-Wc99-designator]
+   65 |                    nir_imm_int(b, offset), .range = ~0u);
+      |                                            ^~~~~~~~~~~~
+src/compiler/nir/nir_builder_opcodes.h:15416:91: note: expanded from macro 'nir_load_ubo'
+ 15416 | _nir_build_load_ubo(build, num_components, bit_size, src0, src1, _nir_load_ubo_indices{0, __VA_ARGS__})
+       |                                                                                           ^~~~~~~~~~~
+../mesa-25.0.3/src/nouveau/codegen/nv50_ir_from_nir.cpp:64:7: note: first non-designated initializer is here
+   64 |       nir_load_ubo(b, 4, 32, nir_imm_int(b, info->io.auxCBSlot),
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   65 |                    nir_imm_int(b, offset), .range = ~0u);
+      |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/compiler/nir/nir_builder_opcodes.h:15416:88: note: expanded from macro 'nir_load_ubo'
+ 15416 | _nir_build_load_ubo(build, num_components, bit_size, src0, src1, _nir_load_ubo_indices{0, __VA_ARGS__})
+       |                                                                                        ^
+1 warning generated.
+[111/182] Compiling C++ object src/nouveau/codegen/libnouveau_codegen.a.p/nv50_ir_peephole.cpp.o
+../mesa-25.0.3/src/nouveau/codegen/nv50_ir_peephole.cpp:1639:7: warning: result of comparison of constant 65535 with expression of type 'int16_t' (aka 'short') is always false [-Wtautological-constant-out-of-range-compare]
+ 1639 |       CASE(TYPE_U16, u16, 0, UINT16_MAX, 0, UINT16_MAX, 0, UINT16_MAX);
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../mesa-25.0.3/src/nouveau/codegen/nv50_ir_peephole.cpp:1625:25: note: expanded from macro 'CASE'
+ 1625 |                         CLAMP(imm0.reg.data.s16, imin, imax) : \
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../mesa-25.0.3/src/util/macros.h:364:49: note: expanded from macro 'CLAMP'
+  364 | #define CLAMP( X, MIN, MAX )  ( (X)>(MIN) ? ((X)>(MAX) ? (MAX) : (X)) : (MIN) )
+      |                                              ~~~^~~~~~
+../mesa-25.0.3/src/nouveau/codegen/nv50_ir_peephole.cpp:1641:7: warning: result of comparison of constant 2147483647 with expression of type 'int16_t' (aka 'short') is always false [-Wtautological-constant-out-of-range-compare]
+ 1641 |       CASE(TYPE_U32, u32, 0, (float)UINT32_MAX, 0, INT32_MAX, 0, UINT32_MAX);
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../mesa-25.0.3/src/nouveau/codegen/nv50_ir_peephole.cpp:1625:25: note: expanded from macro 'CASE'
+ 1625 |                         CLAMP(imm0.reg.data.s16, imin, imax) : \
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../mesa-25.0.3/src/util/macros.h:364:49: note: expanded from macro 'CLAMP'
+  364 | #define CLAMP( X, MIN, MAX )  ( (X)>(MIN) ? ((X)>(MAX) ? (MAX) : (X)) : (MIN) )
+      |                                              ~~~^~~~~~
+../mesa-25.0.3/src/nouveau/codegen/nv50_ir_peephole.cpp:1641:7: warning: result of comparison of constant 4294967295 with expression of type 'uint16_t' (aka 'unsigned short') is always false [-Wtautological-constant-out-of-range-compare]
+ 1641 |       CASE(TYPE_U32, u32, 0, (float)UINT32_MAX, 0, INT32_MAX, 0, UINT32_MAX);
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../mesa-25.0.3/src/nouveau/codegen/nv50_ir_peephole.cpp:1630:25: note: expanded from macro 'CASE'
+ 1630 |                         CLAMP(imm0.reg.data.u16, umin, umax) : \
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../mesa-25.0.3/src/util/macros.h:364:49: note: expanded from macro 'CLAMP'
+  364 | #define CLAMP( X, MIN, MAX )  ( (X)>(MIN) ? ((X)>(MAX) ? (MAX) : (X)) : (MIN) )
+      |                                              ~~~^~~~~~
+../mesa-25.0.3/src/nouveau/codegen/nv50_ir_peephole.cpp:1642:7: warning: result of comparison of constant -2147483648 with expression of type 'int16_t' (aka 'short') is always true [-Wtautological-constant-out-of-range-compare]
+ 1642 |       CASE(TYPE_S32, s32, (float)INT32_MIN, (float)INT32_MAX, INT32_MIN, INT32_MAX, 0, INT32_MAX);
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../mesa-25.0.3/src/nouveau/codegen/nv50_ir_peephole.cpp:1625:25: note: expanded from macro 'CASE'
+ 1625 |                         CLAMP(imm0.reg.data.s16, imin, imax) : \
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../mesa-25.0.3/src/util/macros.h:364:36: note: expanded from macro 'CLAMP'
+  364 | #define CLAMP( X, MIN, MAX )  ( (X)>(MIN) ? ((X)>(MAX) ? (MAX) : (X)) : (MIN) )
+      |                                 ~~~^~~~~~
+../mesa-25.0.3/src/nouveau/codegen/nv50_ir_peephole.cpp:1642:7: warning: result of comparison of constant 2147483647 with expression of type 'int16_t' (aka 'short') is always false [-Wtautological-constant-out-of-range-compare]
+ 1642 |       CASE(TYPE_S32, s32, (float)INT32_MIN, (float)INT32_MAX, INT32_MIN, INT32_MAX, 0, INT32_MAX);
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../mesa-25.0.3/src/nouveau/codegen/nv50_ir_peephole.cpp:1625:25: note: expanded from macro 'CASE'
+ 1625 |                         CLAMP(imm0.reg.data.s16, imin, imax) : \
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../mesa-25.0.3/src/util/macros.h:364:49: note: expanded from macro 'CLAMP'
+  364 | #define CLAMP( X, MIN, MAX )  ( (X)>(MIN) ? ((X)>(MAX) ? (MAX) : (X)) : (MIN) )
+      |                                              ~~~^~~~~~
+../mesa-25.0.3/src/nouveau/codegen/nv50_ir_peephole.cpp:1642:7: warning: result of comparison of constant 2147483647 with expression of type 'uint16_t' (aka 'unsigned short') is always false [-Wtautological-constant-out-of-range-compare]
+ 1642 |       CASE(TYPE_S32, s32, (float)INT32_MIN, (float)INT32_MAX, INT32_MIN, INT32_MAX, 0, INT32_MAX);
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../mesa-25.0.3/src/nouveau/codegen/nv50_ir_peephole.cpp:1630:25: note: expanded from macro 'CASE'
+ 1630 |                         CLAMP(imm0.reg.data.u16, umin, umax) : \
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../mesa-25.0.3/src/util/macros.h:364:49: note: expanded from macro 'CLAMP'
+  364 | #define CLAMP( X, MIN, MAX )  ( (X)>(MIN) ? ((X)>(MAX) ? (MAX) : (X)) : (MIN) )
+      |                                              ~~~^~~~~~
+6 warnings generated.
+[112/182] Compiling C++ object src/nouveau/codegen/libnouveau_codegen.a.p/nv50_ir_serialize.cpp.o
+[113/182] Compiling C++ object src/nouveau/codegen/libnouveau_codegen.a.p/nv50_ir_ssa.cpp.o
+[114/182] Compiling C++ object src/nouveau/codegen/libnouveau_codegen.a.p/nv50_ir_target.cpp.o
+[115/182] Compiling C++ object src/nouveau/codegen/libnouveau_codegen.a.p/nv50_ir_target_nv50.cpp.o
+[116/182] Compiling C++ object src/nouveau/codegen/libnouveau_codegen.a.p/nv50_ir_util.cpp.o
+[117/182] Compiling C++ object src/nouveau/codegen/libnouveau_codegen.a.p/nv50_ir_ra.cpp.o
+[118/182] Compiling C++ object src/nouveau/codegen/libnouveau_codegen.a.p/nv50_ir_emit_gk110.cpp.o
+[119/182] Compiling C++ object src/nouveau/codegen/libnouveau_codegen.a.p/nv50_ir_emit_gv100.cpp.o
+[120/182] Compiling C++ object src/nouveau/codegen/libnouveau_codegen.a.p/nv50_ir_lowering_gv100.cpp.o
+[121/182] Compiling C++ object src/nouveau/codegen/libnouveau_codegen.a.p/nv50_ir_emit_nvc0.cpp.o
+../mesa-25.0.3/src/nouveau/codegen/nv50_ir_emit_nvc0.cpp:41:18: warning: private field 'progType' is not used [-Wunused-private-field]
+   41 |    Program::Type progType;
+      |                  ^
+1 warning generated.
+[122/182] Compiling C++ object src/nouveau/codegen/libnouveau_codegen.a.p/nv50_ir_lowering_gm107.cpp.o
+[123/182] Compiling C++ object src/nouveau/codegen/libnouveau_codegen.a.p/nv50_ir_emit_gm107.cpp.o
+[124/182] Compiling C++ object src/nouveau/codegen/libnouveau_codegen.a.p/nv50_ir_target_gv100.cpp.o
+[125/182] Linking static target src/nouveau/nil/liblibnil_format_table.a
+[126/182] Compiling Rust source src/nouveau/nil/nil_bindings.rs
+[127/182] Compiling C++ object src/nouveau/codegen/libnouveau_codegen.a.p/nv50_ir_target_gm107.cpp.o
+[128/182] Compiling C object src/nouveau/mme/libnouveau_mme.a.p/meson-generated_.._.._headers_nv_push_cl9039.c.o
+[129/182] Compiling C object src/nouveau/mme/libnouveau_mme.a.p/meson-generated_.._.._headers_nv_push_cl906f.c.o
+[130/182] Compiling C object src/nouveau/mme/libnouveau_mme.a.p/meson-generated_.._.._headers_nv_push_cl902d.c.o
+[131/182] Compiling C object src/nouveau/mme/libnouveau_mme.a.p/meson-generated_.._.._headers_nv_push_cl90b5.c.o
+[132/182] Compiling C++ object src/nouveau/codegen/libnouveau_codegen.a.p/nv50_ir_target_nvc0.cpp.o
+[133/182] Compiling C object src/nouveau/mme/libnouveau_mme.a.p/meson-generated_.._.._headers_nv_push_cla040.c.o
+[134/182] Compiling C object src/nouveau/mme/libnouveau_mme.a.p/meson-generated_.._.._headers_nv_push_cl90c0.c.o
+[135/182] Compiling C object src/nouveau/mme/libnouveau_mme.a.p/meson-generated_.._.._headers_nv_push_cla0b5.c.o
+[136/182] Compiling C object src/nouveau/mme/libnouveau_mme.a.p/meson-generated_.._.._headers_nv_push_cla140.c.o
+[137/182] Compiling C++ object src/nouveau/codegen/libnouveau_codegen.a.p/nv50_ir_lowering_nvc0.cpp.o
+[138/182] Compiling C object src/nouveau/mme/libnouveau_mme.a.p/meson-generated_.._.._headers_nv_push_cl9097.c.o
+[139/182] Compiling C object src/nouveau/mme/libnouveau_mme.a.p/meson-generated_.._.._headers_nv_push_clb0c0.c.o
+[140/182] Compiling C object src/nouveau/mme/libnouveau_mme.a.p/meson-generated_.._.._headers_nv_push_cla097.c.o
+[141/182] Compiling C object src/nouveau/mme/libnouveau_mme.a.p/meson-generated_.._.._headers_nv_push_clb1c0.c.o
+[142/182] Compiling C object src/nouveau/mme/libnouveau_mme.a.p/meson-generated_.._.._headers_nv_push_cla297.c.o
+[143/182] Compiling C object src/nouveau/mme/libnouveau_mme.a.p/meson-generated_.._.._headers_nv_push_clc1b5.c.o
+[144/182] Compiling C object src/nouveau/mme/libnouveau_mme.a.p/meson-generated_.._.._headers_nv_push_clb097.c.o
+[145/182] Compiling C object src/nouveau/mme/libnouveau_mme.a.p/meson-generated_.._.._headers_nv_push_cla0c0.c.o
+[146/182] Compiling C object src/nouveau/mme/libnouveau_mme.a.p/meson-generated_.._.._headers_nv_push_clc0c0.c.o
+[147/182] Compiling C object src/nouveau/mme/libnouveau_mme.a.p/meson-generated_.._.._headers_nv_push_clc3c0.c.o
+[148/182] Compiling C object src/nouveau/mme/libnouveau_mme.a.p/meson-generated_.._.._headers_nv_push_clb197.c.o
+[149/182] Compiling C object src/nouveau/mme/libnouveau_mme.a.p/meson-generated_.._.._headers_nv_push_clc5c0.c.o
+[150/182] Compiling C object src/nouveau/mme/libnouveau_mme.a.p/meson-generated_.._.._headers_nv_push_clc097.c.o
+[151/182] Compiling C object src/nouveau/mme/libnouveau_mme.a.p/meson-generated_.._.._headers_nv_push_clc6c0.c.o
+[152/182] Compiling C object src/nouveau/mme/libnouveau_mme.a.p/meson-generated_.._.._headers_nv_push_clc397.c.o
+[153/182] Compiling C object src/nouveau/mme/libnouveau_mme.a.p/meson-generated_.._.._headers_nv_push_clc597.c.o
+[154/182] Compiling C object src/nouveau/mme/libnouveau_mme.a.p/meson-generated_.._.._headers_nv_push_clc7c0.c.o
+[155/182] Compiling C object src/nouveau/mme/libnouveau_mme.a.p/mme_fermi.c.o
+[156/182] Compiling C object src/nouveau/mme/libnouveau_mme.a.p/mme_fermi_sim.c.o
+[157/182] Compiling C object src/nouveau/mme/libnouveau_mme.a.p/mme_fermi_builder.c.o
+[158/182] Compiling C object src/nouveau/mme/libnouveau_mme.a.p/mme_sim.c.o
+[159/182] Compiling C object src/nouveau/mme/libnouveau_mme.a.p/mme_tu104_builder.c.o
+[160/182] Compiling C object src/nouveau/mme/libnouveau_mme.a.p/meson-generated_.._.._headers_nv_push_clc697.c.o
+[161/182] Linking static target src/util/libxmlconfig.a
+[162/182] Linking static target src/nouveau/compiler/libnak.a
+[163/182] Compiling C object src/nouveau/mme/libnouveau_mme.a.p/mme_tu104.c.o
+[164/182] Linking static target src/nouveau/codegen/libnouveau_codegen.a
+[165/182] Compiling C object src/nouveau/vulkan/nvk_sexos_link_check.p/nvkmd_sexos_sexos_nvk_link_check.c.o
+[166/182] Compiling C object src/nouveau/mme/libnouveau_mme.a.p/mme_tu104_sim.c.o
+[167/182] Compiling C object src/nouveau/vulkan/nvk_sexos_device_check.p/nvkmd_sexos_sexos_nvk_device_check.c.o
+[168/182] Compiling C object src/nouveau/vulkan/nvk_sexos_compute_check.p/nvkmd_sexos_sexos_nvk_compute_check.c.o
+[169/182] Compiling C object src/nouveau/vulkan/nvk_sexos_draw_check.p/nvkmd_sexos_sexos_nvk_draw_check.c.o
+[170/182] Compiling C object src/nouveau/vulkan/nvk_sexos_window_check.p/nvkmd_sexos_sexos_nvk_window_check.c.o
+[171/182] Compiling C object src/nouveau/vulkan/nvk_sexos_swapchain_check.p/nvkmd_sexos_sexos_nvk_swapchain_check.c.o
+[172/182] Compiling C object src/nouveau/vulkan/nvk_sexos_scene_check.p/nvkmd_sexos_sexos_nvk_scene_check.c.o
+[173/182] Compiling C object src/nouveau/mme/libnouveau_mme.a.p/meson-generated_.._.._headers_nv_push_clc797.c.o
+[174/182] Linking static target src/nouveau/mme/libnouveau_mme.a
+[175/182] Compiling Rust source ../mesa-25.0.3/src/nouveau/nil/lib.rs
+[176/182] Linking target src/nouveau/vulkan/nvk_sexos_link_check
+clang++: warning: argument unused during compilation: '-pthread' [-Wunused-command-line-argument]
+[177/182] Linking target src/nouveau/vulkan/nvk_sexos_device_check
+clang++: warning: argument unused during compilation: '-pthread' [-Wunused-command-line-argument]
+[178/182] Linking target src/nouveau/vulkan/nvk_sexos_draw_check
+clang++: warning: argument unused during compilation: '-pthread' [-Wunused-command-line-argument]
+[179/182] Linking target src/nouveau/vulkan/nvk_sexos_compute_check
+clang++: warning: argument unused during compilation: '-pthread' [-Wunused-command-line-argument]
+[180/182] Linking target src/nouveau/vulkan/nvk_sexos_window_check
+clang++: warning: argument unused during compilation: '-pthread' [-Wunused-command-line-argument]
+[181/182] Linking target src/nouveau/vulkan/nvk_sexos_swapchain_check
+clang++: warning: argument unused during compilation: '-pthread' [-Wunused-command-line-argument]
+[182/182] Linking target src/nouveau/vulkan/nvk_sexos_scene_check
+clang++: warning: argument unused during compilation: '-pthread' [-Wunused-command-line-argument]

@@ -1,0 +1,91 @@
+ninja: Entering directory `/home/runner/work/_temp/nvk-pilot/mesa-build'
+[1/84] Generating src/nouveau/nil/nil_h with a custom command
+[2/84] Generating src/git_sha1.h with a custom command
+[3/84] Generating src/nouveau/vulkan/sexos_vulkan_api with a custom command
+[4/84] Generating src/vulkan/wsi/wsi_entrypoints with a custom command
+[5/84] Compiling C object src/vulkan/wsi/libvulkan_wsi.a.p/meson-generated_.._wsi_common_entrypoints.c.o
+[6/84] Compiling C object src/vulkan/wsi/libvulkan_wsi.a.p/wsi_common_headless.c.o
+[7/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/meson-generated_.._nvk_entrypoints.c.o
+[8/84] Compiling C object src/vulkan/wsi/libvulkan_wsi.a.p/wsi_common.c.o
+[9/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/meson-generated_.._.._headers_nv_push_cl9039.c.o
+[10/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/meson-generated_.._.._headers_nv_push_cl906f.c.o
+[11/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/meson-generated_.._.._headers_nv_push_cl90b5.c.o
+[12/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/meson-generated_.._.._headers_nv_push_cl902d.c.o
+[13/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/meson-generated_.._.._headers_nv_push_cla040.c.o
+[14/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/meson-generated_.._.._headers_nv_push_cla0b5.c.o
+[15/84] Compiling C object src/nouveau/vulkan/libvulkan_sexos.a.p/meson-generated_.._sexos_vulkan_api.c.o
+[16/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/meson-generated_.._.._headers_nv_push_cl90c0.c.o
+[17/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/meson-generated_.._.._headers_nv_push_cla140.c.o
+[18/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/meson-generated_.._.._headers_nv_push_cl9097.c.o
+[19/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/meson-generated_.._.._headers_nv_push_clb0c0.c.o
+[20/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/meson-generated_.._.._headers_nv_push_cla097.c.o
+[21/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/meson-generated_.._.._headers_nv_push_cla297.c.o
+[22/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/meson-generated_.._.._headers_nv_push_clb1c0.c.o
+[23/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/meson-generated_.._.._headers_nv_push_clb097.c.o
+[24/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/meson-generated_.._.._headers_nv_push_clc1b5.c.o
+[25/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/meson-generated_.._.._headers_nv_push_cla0c0.c.o
+[26/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/meson-generated_.._.._headers_nv_push_clc0c0.c.o
+[27/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/meson-generated_.._.._headers_nv_push_clc3c0.c.o
+[28/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/meson-generated_.._.._headers_nv_push_clb197.c.o
+[29/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/meson-generated_.._.._headers_nv_push_clc5c0.c.o
+[30/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/meson-generated_.._.._headers_nv_push_clc097.c.o
+[31/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/meson-generated_.._.._headers_nv_push_clc6c0.c.o
+[32/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/meson-generated_.._.._headers_nv_push_clc397.c.o
+[33/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/meson-generated_.._.._headers_nv_push_clc7c0.c.o
+[34/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/.._.._gallium_auxiliary_tgsi_tgsi_from_mesa.c.o
+[35/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/meson-generated_.._.._headers_nv_push_clc597.c.o
+[36/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvk_acceleration_structure.c.o
+[37/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvk_buffer.c.o
+[38/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvk_buffer_view.c.o
+[39/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/meson-generated_.._.._headers_nv_push_clc697.c.o
+[40/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvk_cmd_clear.c.o
+[41/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/meson-generated_.._.._headers_nv_push_clc797.c.o
+[42/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvk_cmd_buffer.c.o
+[43/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvk_cmd_copy.c.o
+[44/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvk_cmd_meta.c.o
+[45/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvk_cmd_dispatch.c.o
+[46/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvk_cmd_pool.c.o
+[47/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvk_cmd_indirect.c.o
+[48/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvk_descriptor_set_layout.c.o
+[49/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvk_descriptor_set.c.o
+../mesa-25.0.3/src/nouveau/vulkan/nvk_descriptor_set.c:612:42: warning: implicit conversion from enumeration type 'enum VkObjectType' to different enumeration type 'VkSystemAllocationScope' (aka 'enum VkSystemAllocationScope') [-Wenum-conversion]
+  611 |          pool->host_mem = vk_zalloc2(&dev->vk.alloc, pAllocator, mem_size,
+      |                           ~~~~~~~~~~
+  612 |                                      16, VK_OBJECT_TYPE_DESCRIPTOR_POOL);
+      |                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+[50/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvk_codegen.c.o
+[51/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvk_descriptor_table.c.o
+[52/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvk_device.c.o
+[53/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvk_device_memory.c.o
+[54/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvk_edb_bview_cache.c.o
+[55/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvk_format.c.o
+[56/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvk_event.c.o
+[57/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvk_heap.c.o
+[58/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvk_host_copy.c.o
+[59/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvk_image_view.c.o
+[60/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvk_instance.c.o
+[61/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvk_image.c.o
+[62/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvk_indirect_execution_set.c.o
+[63/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvk_cmd_draw.c.o
+[64/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvk_mme.c.o
+[65/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvk_physical_device.c.o
+[66/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvk_queue.c.o
+[67/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvk_nir_lower_descriptors.c.o
+[68/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvk_sampler.c.o
+[69/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvk_query_pool.c.o
+[70/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvk_upload_queue.c.o
+[71/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvk_wsi.c.o
+[72/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvkmd_nvkmd.c.o
+[73/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvkmd_sexos_sexos_nvk_cache.c.o
+[74/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvkmd_sexos_sexos_nvk_ctx.c.o
+[75/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvkmd_sexos_sexos_nvk_mem.c.o
+[76/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvkmd_sexos_sexos_nvk_pdx.c.o
+[77/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvkmd_sexos_nvkmd_sexos.c.o
+[78/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvkmd_sexos_device_info_v2.c.o
+[79/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvkmd_sexos_sexos_nvk_sync.c.o
+[80/84] Linking static target src/nouveau/vulkan/libvulkan_sexos.a
+[81/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvkmd_sexos_sexos_nvk_swapchain.c.o
+[82/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvkmd_sexos_sexos_nvk_wsi.c.o
+[83/84] Compiling C object src/nouveau/vulkan/libnvk.a.p/nvk_shader.c.o
+[84/84] Linking static target src/nouveau/vulkan/libnvk.a
