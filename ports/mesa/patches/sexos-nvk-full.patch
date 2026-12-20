@@ -4372,19 +4372,7 @@ diff --git a/src/vulkan/runtime/vk_acceleration_structure.c b/src/vulkan/runtime
 diff --git a/src/vulkan/runtime/vk_acceleration_structure.c b/src/vulkan/runtime/vk_acceleration_structure.c
 --- a/src/vulkan/runtime/vk_acceleration_structure.c
 +++ b/src/vulkan/runtime/vk_acceleration_structure.c
-@@ -730,6 +730,11 @@
-                                    histo_partition_count * (RS_RADIX_SIZE * sizeof(uint32_t)) + keyval_bytes * sizeof(uint32_t), 0);
-    }
- 
-+   if (getenv("NVK_STOP_STAGE") && strcmp(getenv("NVK_STOP_STAGE"), "sortfill") == 0) {
-+      setenv("NVK_STOP_STAGE", "sort", 1);
-+      return;
-+   }
-+
-    /*
-     * Pipeline: HISTOGRAM
-     *
-@@ -761,7 +766,17 @@
+@@ -766,6 +766,11 @@
        disp->CmdPushConstants(commandBuffer, rs->pipeline_layouts.named.histogram, VK_SHADER_STAGE_COMPUTE_BIT, 0,
                               sizeof(push_histogram), &push_histogram);
  
@@ -4394,35 +4382,5 @@ diff --git a/src/vulkan/runtime/vk_acceleration_structure.c b/src/vulkan/runtime
 +      }
 +
        disp->CmdDispatch(commandBuffer, bvh_states[i].histo_blocks, 1, 1);
-+   }
-+
-+   if (getenv("NVK_STOP_STAGE") && strcmp(getenv("NVK_STOP_STAGE"), "sorthist") == 0) {
-+      setenv("NVK_STOP_STAGE", "sort", 1);
-+      return;
     }
- 
-    /*
-@@ -792,6 +807,11 @@
-       disp->CmdDispatch(commandBuffer, passes, 1, 1);
-    }
- 
-+   if (getenv("NVK_STOP_STAGE") && strcmp(getenv("NVK_STOP_STAGE"), "sortprefix") == 0) {
-+      setenv("NVK_STOP_STAGE", "sort", 1);
-+      return;
-+   }
-+
-    /* Pipeline: SCATTER */
-    vk_barrier_compute_w_to_compute_r(commandBuffer);
- 
-@@ -843,6 +863,11 @@
-       /* Continue? */
-       if (++pass_idx >= keyval_bytes)
-          break;
-+
-+      if (getenv("NVK_STOP_STAGE") && strcmp(getenv("NVK_STOP_STAGE"), "sortscatter1") == 0) {
-+         setenv("NVK_STOP_STAGE", "sort", 1);
-+         return;
-+      }
- 
-       vk_barrier_compute_w_to_compute_r(commandBuffer);
  
