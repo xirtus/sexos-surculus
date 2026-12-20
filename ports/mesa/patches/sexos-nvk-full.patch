@@ -4368,3 +4368,20 @@ diff --git a/src/vulkan/runtime/vk_acceleration_structure.c b/src/vulkan/runtime
  
        vk_barrier_compute_w_to_compute_r(commandBuffer);
  
+
+diff --git a/src/vulkan/runtime/radix_sort/shaders/histogram.comp b/src/vulkan/runtime/radix_sort/shaders/histogram.comp
+--- a/src/vulkan/runtime/radix_sort/shaders/histogram.comp
++++ b/src/vulkan/runtime/radix_sort/shaders/histogram.comp
+@@ -315,10 +315,10 @@
+                kv_in_offset.y,   // msb
+                kv_in_offset.x);  // lsb
+ 
+-  readonly RS_BUFREF_DEFINE_AT_OFFSET_U32VEC2(buffer_rs_kv,
++  readonly RS_BUFREF_DEFINE_AT_OFFSET_UINT32(buffer_rs_kv,
+                                               rs_kv_in,
+                                               push.devaddr_keyvals,
+-                                              kv_in_offset);
++                                              kv_in_offset.x);
+ 
+   //
+   // Load keyvals
