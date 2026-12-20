@@ -712,6 +712,8 @@ int main(int argc, char **argv)
             setenv("NVK_STOP_STAGE", "sortprefix", 1);
         else if (strcmp(argv[i], "--stop-sortscatter1") == 0)
             setenv("NVK_STOP_STAGE", "sortscatter1", 1);
+        else if (strcmp(argv[i], "--stop-sorthistpre") == 0)
+            setenv("NVK_STOP_STAGE", "sorthistpre", 1);
         else
             STOP(2, "args", 2);
     }
