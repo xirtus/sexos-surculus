@@ -4260,3 +4260,17 @@ diff --git a/src/nouveau/compiler/nak/from_nir.rs b/src/nouveau/compiler/nak/fro
                  });
                  self.set_dst(&intrin.def, dst);
              }
+
+diff --git a/src/nouveau/compiler/nak/from_nir.rs b/src/nouveau/compiler/nak/from_nir.rs
+--- a/src/nouveau/compiler/nak/from_nir.rs
++++ b/src/nouveau/compiler/nak/from_nir.rs
+@@ -2480,8 +2480,7 @@
+                 assert!(intrin.def.num_components() == 1);
+                 let dst = b.alloc_ssa(RegFile::GPR, bit_size.div_ceil(32));
+ 
+-                let is_reduction =
+-                    atom_op.is_reduction() && intrin.def.components_read() == 0;
++                let is_reduction = false; /* DEBUG force result-used ATOM path */
+ 
+                 b.push_op(OpAtom {
+                     dst: if is_reduction { Dst::None } else { dst.into() },
