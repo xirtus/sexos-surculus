@@ -1,0 +1,22 @@
+name: Late gate
+on:
+  push:
+    branches: [ 'claude/project-thread-54uulr' ]
+jobs:
+  gate:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 150
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        submodules: true
+    - uses: ./.github/actions/setup
+    - name: Build and boot
+      run: GATE_DIR="$RUNNER_TEMP/sexos-runtime" bash scripts/master_runtime_gate.sh --probe 60 --keep-log
+    - name: Leather gate
+      run: |
+        truncate -s 1G "$RUNNER_TEMP/blank.img"
+        python3 scripts/leather_gate.py --iso sexos-v1.0.0.iso --source-disk "$RUNNER_TEMP/blank.img" --out "$RUNNER_TEMP/leather"
+    - name: Late lines
+      if: always()
+      run: grep -rahE "leather\.late|shell\.late_input|shell\.program\.pointer" "$RUNNER_TEMP/leather" | head -40
