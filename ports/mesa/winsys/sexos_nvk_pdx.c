@@ -267,10 +267,10 @@ wait_mode(void)
 }
 
 static bool
-passed(const struct context_row *row, uint64_t point)
+passed(const struct context_row *row, uint64_t point, uint32_t mode)
 {
    return sexos_nvk3_load64(&row->status->completed) >= point ||
-          (row->done && wait_mode() != 0 && sexos_nvk3_load64(row->done) >= point);
+          (mode != 0 && sexos_nvk3_load64(row->done) >= point);
 }
 
 static void
@@ -294,7 +294,8 @@ pdx_wait_point(void *user, uint64_t context, uint64_t point, uint64_t timeout_ns
       return SEXOS_NVK_WAIT_LOST;
    if (sexos_nvk3_load32(&row->status->lost))
       return SEXOS_NVK_WAIT_LOST;
-   if (passed(row, point))
+   const uint32_t mode = row->done ? wait_mode() : 0;
+   if (passed(row, point, mode))
       return SEXOS_NVK_WAIT_DONE;
    if (timeout_ns == 0)
       return SEXOS_NVK_WAIT_TIMEOUT;
@@ -304,10 +305,9 @@ pdx_wait_point(void *user, uint64_t context, uint64_t point, uint64_t timeout_ns
       const uint64_t start = sexos_nvk_platform_now_ms();
       uint64_t waited;
       uint32_t rounds = 0;
-      const uint32_t mode = row->done ? wait_mode() : 0;
       while ((waited = sexos_nvk_platform_now_ms() - start) < WATCH_MS) {
          for (unsigned i = 0; i < 64; i++) {
-            if (passed(row, point))
+            if (passed(row, point, mode))
                return SEXOS_NVK_WAIT_DONE;
             if (sexos_nvk3_load32(&row->status->lost))
                return SEXOS_NVK_WAIT_LOST;
