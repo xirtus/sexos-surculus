@@ -468,6 +468,34 @@ sexos_vram_alloc(struct nvkmd_sexos_dev *dev, struct nvkmd_sexos_mem *mem, uint6
    return SEXOS_NVK_OK;
 }
 
+/* TEST BRANCH ONLY: the washer works for 8 s, rests for 8 s; a line a second says
+ * what allocations cost. */
+#include <stdio.h>
+static bool
+wash_on(void)
+{
+   return (os_time_get_nano() / 8000000000ll) % 2 == 0;
+}
+
+static void
+note_alloc(bool reused, bool clean, uint64_t bytes, uint64_t ticks)
+{
+   static simple_mtx_t lock = SIMPLE_MTX_INITIALIZER;
+   static uint64_t second, n, n_reused, n_clean, n_bytes, n_ticks, most;
+   simple_mtx_lock(&lock);
+   n++; n_reused += reused; n_clean += clean; n_bytes += bytes; n_ticks += ticks;
+   most = MAX2(most, bytes);
+   const uint64_t now = os_time_get_nano() / 1000000000ll;
+   if (now != second) {
+      fprintf(stderr, "[nvk.mem] washer=%d allocs=%" PRIu64 " reused=%" PRIu64 " clean=%" PRIu64
+              " kib=%" PRIu64 " largest_kib=%" PRIu64 " kticks=%" PRIu64 "\n",
+              wash_on(), n, n_reused, n_clean, n_bytes >> 10, most >> 10, n_ticks / 1000);
+      second = now;
+      n = n_reused = n_clean = n_bytes = n_ticks = most = 0;
+   }
+   simple_mtx_unlock(&lock);
+}
+
 static void
 wash_mem(void *job, void *global_data, int thread_index)
 {
@@ -481,7 +509,7 @@ static void
 mem_start_washing(struct nvkmd_sexos_dev *dev, struct nvkmd_sexos_mem *mem)
 {
    mem->clean = false;
-   if (mem->base.size_B < NVKMD_SEXOS_WASH_MIN_B)
+   if (mem->base.size_B < NVKMD_SEXOS_WASH_MIN_B || !wash_on())
       return;
    if (dev->washer_state == NVKMD_SEXOS_WASHER_NEW)
       dev->washer_state = util_queue_init(&dev->washer, "nvkwash", NVKMD_SEXOS_IDLE_MEMS, 1,
@@ -511,6 +539,7 @@ nvkmd_sexos_alloc_mem(struct nvkmd_dev *_dev, struct vk_object_base *log_obj,
                       uint64_t size_B, uint64_t align_B, enum nvkmd_mem_flags flags,
                       struct nvkmd_mem **mem_out)
 {
+   const uint64_t begun = __builtin_ia32_rdtsc();
    struct nvkmd_sexos_dev *dev = nvkmd_sexos_dev(_dev);
 
    /* Only one placement flag may be specified. Every placement is the
@@ -557,6 +586,7 @@ nvkmd_sexos_alloc_mem(struct nvkmd_dev *_dev, struct vk_object_base *log_obj,
       idle->base.va = va;
       if (!idle->clean)
          memset(idle->mem.map, 0, size_B);
+      note_alloc(true, idle->clean, size_B, __builtin_ia32_rdtsc() - begun);
       *mem_out = &idle->base;
       return VK_SUCCESS;
    }
@@ -610,6 +640,7 @@ nvkmd_sexos_alloc_mem(struct nvkmd_dev *_dev, struct vk_object_base *log_obj,
       return result;
    }
 
+   note_alloc(false, false, size_B, __builtin_ia32_rdtsc() - begun);
    *mem_out = &mem->base;
    return VK_SUCCESS;
 }
