@@ -3,7 +3,7 @@
 # Builds Fernbank Island (apps/fernbank, its own workspace) against Mesa NVK and puts it in
 # iso_root/programs/fernbank so an x17 image carries it (tools/x17_release.py writes
 # iso_root/programs/* to the x17's /bin). The NVK archive comes from the fork branch
-# NVK_LIB_BRANCH (default: 455565a09 = 009b02e1f's set (#1680, #1691) plus late steering, #1702) unless NVK_LIB_DIR is set.
+# NVK_LIB_BRANCH (default: 763507a0e = Mesa 26 with late steering, #1816) unless NVK_LIB_DIR is set.
 # Links again with SEX_LAYOUT_SEED=1,2,... until scripts/key_bytes.py finds no
 # WRPKRU/XRSTOR bytes, then strips it; the program image limit is 32 MiB.
 set -euo pipefail
@@ -12,7 +12,7 @@ root=$PWD
 if [[ -z "${NVK_LIB_DIR:-}" ]]; then
   NVK_LIB_DIR="$(mktemp -d)"
   git -C "$NVK_LIB_DIR" init -q
-  branch="${NVK_LIB_BRANCH:-vendor/nvk-lib-455565a09}"
+  branch="${NVK_LIB_BRANCH:-vendor/nvk-lib-763507a0e}"
   git -C "$NVK_LIB_DIR" fetch -q --depth 1 https://github.com/xirtus/sexos-surculus "refs/heads/$branch"
   echo "[fernbank] NVK archive from $branch"
   git -C "$NVK_LIB_DIR" checkout -q FETCH_HEAD
