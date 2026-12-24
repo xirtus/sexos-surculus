@@ -240,6 +240,90 @@ static double clock_mhz(const uint32_t *w, double *scratch)
     return median(scratch, n);
 }
 
+/* TEST BRANCH: the same math loop compiled four ways, in turns, so all four see
+ * the same clocks. bit 0 = reuse flags, bit 1 = stay on the warp. The results
+ * must be the same bits. */
+#ifdef __sexos__
+extern void nak_test_reuse_variant(uint32_t variant);
+#else
+static void nak_test_reuse_variant(uint32_t variant) { (void)variant; }
+#endif
+#define VARIANTS 4
+#define VARIANT_ROUNDS 25
+
+static VkResult run_variants(VkDevice dev, VkQueue queue, VkCommandBuffer cmd, VkQueryPool qp,
+                             double ts_period, VkDescriptorSet set, const struct buf *out,
+                             const void *push, uint32_t push_bytes, uint32_t iters,
+                             uint32_t bindings)
+{
+    struct pipe pipes[VARIANTS];
+    double best[VARIANTS][VARIANT_ROUNDS];
+    uint64_t sum[VARIANTS] = { 0 };
+    const uint32_t *words = NULL;
+    void *mapped = NULL;
+    const uint32_t count = ALU_GROUPS * LOCAL_SIZE;
+    VkResult r;
+
+    if ((out->flags & VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT) &&
+        vkMapMemory(dev, out->memory, 0, VK_WHOLE_SIZE, 0, &mapped) == VK_SUCCESS)
+        words = mapped;
+    for (uint32_t v = 0; v < VARIANTS; v++) {
+        /* The generator word in the header does not change the program, but
+         * keeps the driver from handing out the previous variant's code. */
+        static uint32_t spv[sizeof(speed_alu_spv) / 4];
+        memcpy(spv, speed_alu_spv, sizeof(speed_alu_spv));
+        spv[2] ^= (v + 1u) << 4;
+        nak_test_reuse_variant(v);
+        r = make_pipe(dev, spv, sizeof(speed_alu_spv), bindings, push_bytes, &pipes[v]);
+        if (r != VK_SUCCESS)
+            return r;
+    }
+    nak_test_reuse_variant(3);
+    for (uint32_t i = 0; i < VARIANT_ROUNDS * VARIANTS; i++) {
+        const uint32_t v = i % VARIANTS;
+        VkCommandBufferBeginInfo bi = { .sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO };
+        r = vkBeginCommandBuffer(cmd, &bi);
+        if (r != VK_SUCCESS)
+            return r;
+        vkCmdResetQueryPool(cmd, qp, 0, 2);
+        vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_COMPUTE, pipes[v].pipeline);
+        vkCmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_COMPUTE, pipes[v].layout, 0, 1, &set, 0, NULL);
+        vkCmdPushConstants(cmd, pipes[v].layout, VK_SHADER_STAGE_COMPUTE_BIT, 0, push_bytes, push);
+        vkCmdWriteTimestamp(cmd, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, qp, 0);
+        vkCmdDispatch(cmd, alu_groups, 1, 1);
+        vkCmdWriteTimestamp(cmd, VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT, qp, 1);
+        r = vkEndCommandBuffer(cmd);
+        if (r != VK_SUCCESS)
+            return r;
+        VkSubmitInfo si = {
+            .sType = VK_STRUCTURE_TYPE_SUBMIT_INFO,
+            .commandBufferCount = 1,
+            .pCommandBuffers = &cmd,
+        };
+        r = vkQueueSubmit(queue, 1, &si, VK_NULL_HANDLE);
+        if (r == VK_SUCCESS)
+            r = vkQueueWaitIdle(queue);
+        uint64_t ts[2] = { 0, 0 };
+        if (r == VK_SUCCESS)
+            r = vkGetQueryPoolResults(dev, qp, 0, 2, sizeof(ts), ts, sizeof(uint64_t), VK_QUERY_RESULT_64_BIT);
+        if (r != VK_SUCCESS)
+            return r;
+        best[v][i / VARIANTS] = alu_gflops_of((double)(ts[1] - ts[0]) * ts_period, iters);
+        if (words && i < VARIANTS) {
+            sum[v] = 1469598103934665603ull;
+            for (uint32_t k = 0; k < count; k++)
+                sum[v] = (sum[v] ^ words[k]) * 1099511628211ull;
+        }
+    }
+    for (uint32_t v = 0; v < VARIANTS; v++) {
+        double med = median(best[v], VARIANT_ROUNDS); /* sorts */
+        printf(TAG " variant=%u reuse=%u stay=%u alu_gflops_min=%.0f med=%.0f max=%.0f sum=%016" PRIx64 " same=%d\n",
+               v, v & 1u, v >> 1, best[v][0], med, best[v][VARIANT_ROUNDS - 1], sum[v],
+               words ? (sum[v] == sum[0]) : -1);
+    }
+    return VK_SUCCESS;
+}
+
 int main(int argc, char **argv)
 {
     const uint32_t rounds = arg_u32(argc, argv, 1, 60, 1, MAX_ROUNDS);
@@ -327,7 +411,7 @@ int main(int argc, char **argv)
     const VkMemoryPropertyFlags local = VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT;
     const VkMemoryPropertyFlags host = VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT;
     struct buf clk = { 0 };
-    CHECK(make_buffer(dev, &mem_props, (VkDeviceSize)ALU_GROUPS * LOCAL_SIZE * 4u, local, &alu_out),
+    CHECK(make_buffer(dev, &mem_props, (VkDeviceSize)ALU_GROUPS * LOCAL_SIZE * 4u, local | host, &alu_out),
           "alu_buffer", 5);
     CHECK(make_buffer(dev, &mem_props, MEM_BYTES, local, &src), "src_buffer", 6);
     CHECK(make_buffer(dev, &mem_props, MEM_BYTES, local, &dst), "dst_buffer", 7);
@@ -522,6 +606,10 @@ int main(int argc, char **argv)
            bmin, bmed, bmax, vram ? "vram" : "host");
     printf(TAG " reference rtx3070_laptop boost_mhz=1290..1620 (by laptop power) fp32_tflops_at_1620=16.6"
            " mem_peak_gbps=448 (14 Gbps x 256 bit)\n");
+
+    if (qp && ts_bits)
+        CHECK(run_variants(dev, queue, cmd[0], qp, ts_period, sets[0], &alu_out, &alu_push, sizeof(alu_push),
+                           iters, have_clock ? 2 : 1), "variants", 24);
 
     free(gflops);
     free(gbps);
