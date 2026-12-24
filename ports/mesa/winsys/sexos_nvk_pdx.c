@@ -8,6 +8,7 @@
 #include "sexos_nvk_platform.h"
 #include "sexos_nvk_wire.h"
 
+#include <stdatomic.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -215,6 +216,20 @@ pdx_kick(void *user, const struct sexos_nvk3_status *status)
       call(SEXOS_NVK3_KICK, row->token, 0, CALL_TIMEOUT_MS, NULL);
 }
 
+/* TEST BRANCH ONLY: every 8 s another way to wait, so one run compares them.
+ * 0 = watch the page and yield (master), 1 = watch and keep the core for about
+ * 0.2 ms first, 2 = ask the service at once (before PR 1706), 3 = watch for
+ * about 25 us, then ask the service. */
+static uint32_t
+wait_mode(void)
+{
+   static _Atomic uint32_t shown = UINT32_MAX;
+   const uint32_t mode = (uint32_t)(sexos_nvk_platform_now_ms() / 8000u) % 4u;
+   if (atomic_exchange(&shown, mode) != mode)
+      fprintf(stderr, "[nvk.wait] mode=%u\n", mode);
+   return mode;
+}
+
 static enum sexos_nvk_wait
 pdx_wait_point(void *user, uint64_t context, uint64_t point, uint64_t timeout_ns)
 {
@@ -234,9 +249,11 @@ pdx_wait_point(void *user, uint64_t context, uint64_t point, uint64_t timeout_ns
       return SEXOS_NVK_WAIT_TIMEOUT;
    /* A live status page shows the point by itself. Watching it takes no call and
     * no lock, so this program's other threads can submit meanwhile. */
-   if (sexos_nvk3_load32(&row->status->flags) & SEXOS_NVK3_STATUS_LIVE) {
+   const uint32_t mode = wait_mode();
+   if ((sexos_nvk3_load32(&row->status->flags) & SEXOS_NVK3_STATUS_LIVE) && mode != 2) {
       const uint64_t start = sexos_nvk_platform_now_ms();
       uint64_t waited;
+      uint32_t rounds = 0;
       while ((waited = sexos_nvk_platform_now_ms() - start) < WATCH_MS) {
          for (unsigned i = 0; i < 64; i++) {
             if (sexos_nvk3_load64(&row->status->completed) >= point)
@@ -247,7 +264,11 @@ pdx_wait_point(void *user, uint64_t context, uint64_t point, uint64_t timeout_ns
          }
          if (waited * UINT64_C(1000000) >= timeout_ns)
             return SEXOS_NVK_WAIT_TIMEOUT;
-         sexos_nvk_platform_yield();
+         rounds++;
+         if (mode == 3 && rounds >= 8)
+            break;
+         if (mode == 0 || rounds > 64)
+            sexos_nvk_platform_yield();
       }
    }
    /* One held call; the back end re-checks its own deadline and asks again. */
