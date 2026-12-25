@@ -67,6 +67,13 @@ fn keep(m: &PdxMessage) {
     sex_app::mailbox::put(*m);
 }
 
+/// The service's answer to this program's one open call. Another task of the program (a
+/// file being written, the window's events) may have been handed it: it leaves what is not
+/// its own in the sex_app mailbox.
+fn is_answer(m: &PdxMessage) -> bool {
+    m.type_id == 1 && m.caller_pd == GPU_PD
+}
+
 /// # Safety
 /// `reply` points to a writable word.
 #[no_mangle]
@@ -75,22 +82,34 @@ pub unsafe extern "C" fn sexos_nvk_platform_call(
 ) -> u32 {
     let _guard = lock();
     let deadline = sex_pdx::get_ticks().saturating_add(timeout_ms);
+    // Calls are serialized, so an answer that waits here now came too late for an older one.
+    while sex_app::mailbox::take(is_answer).is_some() {}
     let mut cur = match sex_pdx::ipc_recv::pdx_call_recv(SWEEP_SLOT, opcode, a0, a1, a2) {
         Ok(m) => m,
         Err(_) => return NO_ROUTE,
     };
     loop {
         if let Some(m) = cur {
-            if m.type_id == 1 && m.caller_pd == GPU_PD {
+            if is_answer(&m) {
                 reply.write(m.arg0);
                 return OK;
             }
             keep(&m);
         }
         if sex_pdx::get_ticks() > deadline {
+            sex_pdx::serial_record!("[nvk.call] no answer op={:#x} a0={:#x} after {} ms", opcode, a0, timeout_ms);
             return TIMEOUT;
         }
-        cur = sex_pdx::pdx_try_listen_raw(0);
+        cur = sex_app::mailbox::take(is_answer);
+        if cur.is_some() {
+            // TEST: how often another task had been handed the answer
+            static BOXED: core::sync::atomic::AtomicU32 = core::sync::atomic::AtomicU32::new(0);
+            let n = BOXED.fetch_add(1, Ordering::Relaxed) + 1;
+            if n < 4 || n.is_power_of_two() {
+                sex_pdx::serial_record!("[nvk.call] answers from the box: {}", n);
+            }
+        }
+        cur = cur.or_else(|| sex_pdx::pdx_try_listen_raw(0));
         if cur.is_none() {
             sex_pdx::sys_yield();
         }
