@@ -408,8 +408,9 @@ fn main() {
             log(&format!("[fpkit.gpu] n={n} {}", session.gpu_times()));
             log(&format!("{} n={n}", core_speed()));
         }
-        // the log may have rolled past the start by now, so what it did comes again here
-        if n == 60 {
+        // the log may have rolled past the start by now, so what it did comes again here, and later
+        // what the game builds while it runs
+        if n >= 60 && n % 60 == 0 {
             for line in foreplay_showcase::load_log::take().iter().filter(|l| !l.contains("[riviera]")) {
                 log(&format!("[fpkit.load] {line}"));
             }
