@@ -1,0 +1,716 @@
+The Meson build system
+Version: 1.12.1
+Source dir: /home/runner/work/_temp/nvk-pilot/mesa-26.3.3
+Build dir: /home/runner/work/_temp/nvk-pilot/host-tools
+Build type: native build
+Project name: mesa
+Project version: 26.3.3
+C compiler for the host machine: cc (gcc 13.3.0 "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0")
+C linker for the host machine: cc ld.bfd 2.42
+C++ compiler for the host machine: c++ (gcc 13.3.0 "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0")
+C++ linker for the host machine: c++ ld.bfd 2.42
+Host machine cpu family: x86_64
+Host machine cpu: x86_64
+Checking for size of "void*" : 8 
+Checking if "-mtls-dialect=gnu2" runs: YES
+Checking if "split TLSDESC" links: YES 
+Dependency libglvnd for host machine skipped: feature glvnd disabled
+Program glslangValidator found: YES (/usr/bin/glslangValidator)
+Found pkg-config: YES (/usr/bin/pkg-config) 1.8.1
+Found CMake: /usr/local/bin/cmake (3.31.6)
+Run-time dependency libdrm found: NO  (tried pkg-config and cmake)
+Dependency libva for host machine skipped: feature gallium-va disabled
+Program python3.16 found: NO
+Program python3.15 found: NO
+Program python3.14 found: NO
+Program python3.13 found: NO
+Program python3.12 found: YES 3.12.3 3.12.3 (/usr/bin/python3.12)
+Fetching value of define "ETIME" : 62 
+Compiler for C supports arguments -gsplit-dwarf: YES 
+Compiler for C supports link arguments -Wl,--gdb-index: NO 
+Checking for function "bswap32" : YES 
+Checking for function "bswap64" : YES 
+Checking for function "clz" : YES 
+Checking for function "clzll" : YES 
+Checking for function "ctz" : YES 
+Checking for function "expect" : YES 
+Checking for function "ffs" : YES 
+Checking for function "ffsll" : YES 
+Checking for function "popcount" : YES 
+Checking for function "popcountll" : YES 
+Checking for function "unreachable" : YES 
+Checking for function "types_compatible_p" : YES 
+Checking for function "__builtin_add_overflow" : YES 
+Checking for function "__builtin_add_overflow_p" : YES 
+Checking for function "__builtin_sub_overflow_p" : YES 
+Checking for function "__builtin_arm_get_fpscr" : NO 
+Checking for function "__builtin_arm_set_fpscr" : NO 
+Checking for function "__builtin_aarch64_get_fpcr" : NO 
+Checking for function "__builtin_aarch64_set_fpcr" : NO 
+Compiler for C supports function attribute const: YES 
+Compiler for C supports function attribute flatten: YES 
+Compiler for C supports function attribute malloc: YES 
+Compiler for C supports function attribute pure: YES 
+Compiler for C supports function attribute unused: YES 
+Compiler for C supports function attribute warn_unused_result: YES 
+Compiler for C supports function attribute weak: YES 
+Compiler for C supports function attribute format: YES 
+Compiler for C supports function attribute packed: YES 
+Compiler for C supports function attribute returns_nonnull: YES 
+Compiler for C supports function attribute alias: YES 
+Compiler for C supports function attribute noreturn: YES 
+Compiler for C supports function attribute optimize: YES 
+Compiler for C supports function attribute cold: YES 
+Compiler for C supports function attribute visibility:hidden: YES 
+Checking if "__uint128_t" compiles: YES 
+Checking for function "reallocarray" : YES 
+Checking for function "fmemopen" : YES 
+Checking for function "mallinfo2" : YES 
+Checking if "gc-sections" links: YES 
+Compiler for C supports arguments -Werror=implicit-function-declaration: YES 
+Compiler for C supports arguments -Werror=missing-prototypes: YES 
+Compiler for C supports arguments -Werror=return-type: YES 
+Compiler for C supports arguments -Werror=empty-body: YES 
+Compiler for C supports arguments -Werror=incompatible-pointer-types: YES 
+Compiler for C supports arguments -Werror=int-conversion: YES 
+Compiler for C supports arguments -Wimplicit-fallthrough: YES 
+Compiler for C supports arguments -Wmisleading-indentation: YES 
+Compiler for C supports arguments -Wno-error=maybe-uninitialized: YES 
+Compiler for C supports arguments -Wno-missing-field-initializers: YES 
+Compiler for C supports arguments -Wno-format-truncation: YES 
+Compiler for C supports arguments -Wno-nonnull-compare: YES 
+Compiler for C supports arguments -fno-math-errno: YES 
+Compiler for C supports arguments -fno-trapping-math: YES 
+Compiler for C supports arguments -Qunused-arguments: NO 
+Compiler for C supports arguments -fno-common: YES 
+Compiler for C supports arguments -Wno-unknown-pragmas: YES 
+Compiler for C supports arguments -fzero-init-padding-bits=unions: NO 
+Compiler for C supports arguments -Wno-microsoft-enum-value: NO 
+Compiler for C supports arguments -Wno-unused-function: YES 
+Compiler for C supports arguments -Werror=format: YES 
+Compiler for C supports arguments -Wformat-security: YES 
+Compiler for C supports arguments -Werror=thread-safety: NO 
+Compiler for C supports arguments -ffunction-sections: YES 
+Compiler for C supports arguments -fdata-sections: YES 
+Compiler for C supports arguments -Wno-unused-variable: YES 
+Compiler for C supports arguments -Wno-unused-but-set-variable: YES 
+Compiler for C supports arguments /wd4189: NO 
+Compiler for C++ supports arguments -Werror=return-type: YES 
+Compiler for C++ supports arguments -Werror=empty-body: YES 
+Compiler for C++ supports arguments -Wmisleading-indentation: YES 
+Compiler for C++ supports arguments -Wno-error=maybe-uninitialized: YES 
+Compiler for C++ supports arguments -Wno-non-virtual-dtor: YES 
+Compiler for C++ supports arguments -Wno-missing-field-initializers: YES 
+Compiler for C++ supports arguments -Wno-format-truncation: YES 
+Compiler for C++ supports arguments -fno-math-errno: YES 
+Compiler for C++ supports arguments -fno-trapping-math: YES 
+Compiler for C++ supports arguments -Qunused-arguments: NO 
+Compiler for C++ supports arguments -flifetime-dse=1: YES 
+Compiler for C++ supports arguments -Wno-unknown-pragmas: YES 
+Compiler for C++ supports arguments -fzero-init-padding-bits=unions: NO 
+Compiler for C++ supports arguments -Wno-microsoft-enum-value: NO 
+Compiler for C++ supports arguments -Werror=format: YES 
+Compiler for C++ supports arguments -Wformat-security: YES 
+Compiler for C++ supports arguments -ffunction-sections: YES 
+Compiler for C++ supports arguments -fdata-sections: YES 
+Compiler for C++ supports arguments -Wno-unused-variable: YES 
+Compiler for C++ supports arguments -Wno-unused-but-set-variable: YES 
+Compiler for C++ supports arguments /wd4189: NO 
+Compiler for C supports arguments -Wno-override-init: YES 
+Compiler for C supports arguments -Wno-initializer-overrides: NO 
+Compiler for C supports arguments -Werror=pointer-arith: YES 
+Compiler for C supports arguments -Werror=vla: YES 
+Compiler for C supports arguments -Werror=gnu-empty-initializer: NO 
+Compiler for C supports arguments -Wgnu-pointer-arith: NO 
+Compiler for C++ supports arguments -Werror=pointer-arith: YES 
+Compiler for C++ supports arguments -Werror=vla: YES 
+Compiler for C++ supports arguments -Werror=gnu-empty-initializer: NO 
+Compiler for C++ supports arguments -Wgnu-pointer-arith: NO 
+Compiler for C supports arguments -Werror=date-time: YES 
+Compiler for C supports arguments -Werror=gnu-alignof-expression: NO 
+Compiler for C supports arguments -Werror=ignored-qualifiers: YES 
+Compiler for C supports arguments -Werror=implicit-fallthrough: YES 
+Compiler for C supports arguments -Werror=int-conversion: YES (cached)
+Compiler for C supports arguments -Werror=missing-prototypes: YES (cached)
+Compiler for C supports arguments -Werror=pragma-pack: NO 
+Compiler for C supports arguments -Werror=pragma-pack-suspicious-include: NO 
+Compiler for C supports arguments -Werror=sizeof-array-div: YES 
+Compiler for C supports arguments -Werror=string-plus-int: NO 
+Compiler for C supports arguments -Werror=unreachable-code-loop-increment: NO 
+Compiler for C++ supports arguments -D_LIBCPP_ENABLE_THREAD_SAFETY_ANNOTATIONS: YES 
+Compiler for C++ supports arguments -Werror=date-time: YES 
+Compiler for C++ supports arguments -Werror=gnu-alignof-expression: NO 
+Compiler for C++ supports arguments -Werror=ignored-qualifiers: YES 
+Compiler for C++ supports arguments -Werror=implicit-fallthrough: YES 
+Compiler for C++ supports arguments -Werror=pragma-pack: NO 
+Compiler for C++ supports arguments -Werror=pragma-pack-suspicious-include: NO 
+Compiler for C++ supports arguments -Werror=sizeof-array-div: YES 
+Compiler for C++ supports arguments -Werror=string-plus-int: NO 
+Compiler for C++ supports arguments -Werror=unreachable-code-loop-increment: NO 
+Compiler for C++ supports arguments -Werror=missing-declarations: YES 
+Checking for function "__builtin_ia32_clflushopt" : YES 
+Checking if "GCC atomic builtins" compiles: YES 
+Checking if "GCC atomic builtins required -latomic" links: YES 
+Checking if "GCC 64bit atomics" with dependency  links: YES 
+Library ws2_32 found: NO
+Header "sys/sysmacros.h" has symbol "major" : YES 
+Header "sys/sysmacros.h" has symbol "minor" : YES 
+Header "sys/sysmacros.h" has symbol "makedev" : YES 
+Header "sys/mkdev.h" has symbol "major" : NO 
+Check usable header "sched.h" : YES 
+Checking for function "sched_getaffinity" : YES 
+Check usable header "xlocale.h" : NO 
+Check usable header "linux/futex.h" : YES 
+Check usable header "endian.h" : YES 
+Check usable header "dlfcn.h" : YES 
+Check usable header "sys/shm.h" : YES 
+Check usable header "cet.h" : YES 
+Check usable header "pthread_np.h" : NO 
+Check usable header "poll.h" : YES 
+Check usable header "sys/inotify.h" : YES 
+Check usable header "linux/udmabuf.h" : YES 
+Checking for function "strtof" : YES 
+Checking for function "mkostemp" : YES 
+Checking for function "memfd_create" : YES 
+Checking for function "random_r" : YES 
+Checking for function "flock" : YES 
+Checking for function "strtok_r" : YES 
+Checking for function "getrandom" : YES 
+Checking for function "qsort_s" : NO 
+Checking for function "posix_fallocate" : YES 
+Checking for function "secure_getenv" : YES 
+Checking for function "sysconf" : YES 
+Header "unistd.h" has symbol "_SC_PHYS_PAGES" : YES 
+Compiler for C++ supports arguments -fno-permissive: YES 
+Checking if "GNU qsort_r" links: YES 
+Header "time.h" has symbol "struct timespec" : YES 
+Checking for function "thrd_create" : YES 
+Header "errno.h" has symbol "program_invocation_name" : YES 
+Header "math.h" has symbol "issignaling" : YES 
+Checking for function "posix_memalign" : YES 
+Checking whether type "struct dirent" has member "d_type" : YES 
+Checking if "strtod has locale support" links: YES 
+Checking if "Bsymbolic" links: YES 
+Checking if "version-script" links: YES 
+Checking if "dynamic-list" links: YES 
+Compiler for C supports link arguments -Wl,--build-id=sha1: YES 
+Checking for function "dlopen" : YES 
+Checking for function "dladdr" with dependency : YES 
+Checking for function "dl_iterate_phdr" : YES 
+Checking for function "clock_gettime" : YES 
+Run-time dependency zlib found: YES 1.3
+Run-time dependency libdisplay-info found: NO  (tried pkg-config and cmake)
+Run-time dependency libzstd found: YES 1.5.5
+Run-time dependency threads found: YES
+Checking for function "pthread_setaffinity_np" with dependency threads: YES 
+Run-time dependency expat found: YES 2.6.1
+Library m found: YES
+Run-time dependency libudev found: NO  (tried pkg-config and cmake)
+llvm-config found: YES (/usr/bin/llvm-config-18) 18.1.3
+Run-time dependency LLVM (modules: bitwriter, core, coverage, engine, executionengine, instcombine, irreader, libdriver, linker, lto, mcdisassembler, mcjit, native, option, scalaropts, target, transformutils, abi(missing but optional), all-targets, coroutines, frontenddriver, frontendhlsl, lto, windowsdriver) found: YES 18.1.3
+Run-time dependency llvmspirvlib found: YES 18.1.0.0
+Run-time dependency spirv-tools found: YES 2025.1.1
+Library clang-cpp found: YES
+Run-time dependency lua54 found: NO  (tried pkg-config and cmake)
+Run-time dependency lua5.4 found: NO  (tried pkg-config and cmake)
+Run-time dependency lua-5.4 found: NO  (tried pkg-config and cmake)
+Run-time dependency lua53 found: NO  (tried pkg-config and cmake)
+Run-time dependency lua5.3 found: NO  (tried pkg-config and cmake)
+Run-time dependency lua-5.3 found: NO  (tried pkg-config and cmake)
+Run-time dependency lua found: NO  (tried pkg-config)
+Run-time dependency libelf found: YES 0.190
+Run-time dependency valgrind found: NO  (tried pkg-config)
+Program bison found: YES (/usr/bin/bison)
+Program bison found: YES 3.8.2 3.8.2 (/usr/bin/bison)
+Program flex found: YES (/usr/bin/flex)
+Program ln found: YES (/usr/bin/ln)
+Run-time dependency libunwind found: NO  (tried pkg-config and cmake)
+Run-time dependency OpenMP found: YES 4.5
+Library sensors found: NO
+Program nm found: YES (/usr/bin/nm)
+Program symbols-check.py found: YES (/opt/pipx/venvs/meson/bin/python /home/runner/work/_temp/nvk-pilot/mesa-26.3.3/bin/symbols-check.py)
+Program install_megadrivers.py found: YES (/opt/pipx/venvs/meson/bin/python /home/runner/work/_temp/nvk-pilot/mesa-26.3.3/bin/install_megadrivers.py)
+Checking for size of "void *" : 8 
+Compiler for C supports arguments -Wno-error: YES 
+Compiler for C supports arguments -Wno-misleading-indentation: YES 
+Checking whether type "spvtools::LinkerOptions" has member "SetAllowPtrTypeMismatch(true)" with dependency SPIRV-Tools: YES 
+Compiler for C supports link arguments -fPIC: YES 
+Program decode.py found: YES (/home/runner/work/_temp/nvk-pilot/mesa-26.3.3/src/compiler/isaspec/decode.py)
+Program encode.py found: YES (/home/runner/work/_temp/nvk-pilot/mesa-26.3.3/src/compiler/isaspec/encode.py)
+Program sphinx-build skipped: feature html-docs disabled
+Build targets in project: 38
+
+mesa 26.3.3
+
+  Directories
+    prefix          : /usr/local
+    libdir          : lib/x86_64-linux-gnu
+    includedir      : include
+
+  Common C and C++ arguments
+    c_cpp_args      : -mtls-dialect=gnu2
+
+  OpenGL
+    OpenGL          : NO
+    ES1             : NO
+    ES2             : NO
+    GLVND           : NO
+
+  DRI
+    Platform        : drm
+    Driver dir      : /usr/local/lib/x86_64-linux-gnu/dri
+
+  GLX
+    Enabled         : NO
+    Provider        : None
+
+  EGL
+    Enabled         : NO
+
+  GBM
+    Enabled         : NO
+
+  Vulkan
+    Drivers         : NO
+
+  Video
+    Codecs          : all_free av1dec av1enc vp9dec mpeg12dec jpegdec
+    APIs            : NO
+    Encoding        : YES
+
+  LLVM
+    Required        : enabled
+    Version         : 18.1.3
+
+  Gallium
+    Enabled         : NO
+
+  Perfetto
+    Enabled         : NO
+
+  Teflon (TensorFlow Lite delegate)
+    Enabled         : NO
+
+  Torx (PyTorch backend)
+    Enabled         : NO
+
+  User defined options
+    Native files    : /home/runner/work/_temp/nvk-pilot/native.ini
+                      /home/runner/work/_temp/nvk-pilot/host-tools.ini
+    build-tests     : false
+    buildtype       : release
+    egl             : disabled
+    gallium-drivers : []
+    gbm             : disabled
+    gles1           : disabled
+    gles2           : disabled
+    glx             : disabled
+    install-mesa-clc: true
+    llvm            : enabled
+    mesa-clc        : enabled
+    opengl          : false
+    platforms       : []
+    vulkan-drivers  : []
+    wrap_mode       : default
+
+Found ninja-1.13.2 at /usr/local/bin/ninja
+ninja: Entering directory `/home/runner/work/_temp/nvk-pilot/host-tools'
+[1/392] Generating src/compiler/builtin_types.c with a custom command
+[2/392] Generating src/util/shader_stats.h with a custom command (wrapped by meson to capture output)
+
+****
+lxml or rnc2rng missing, skipping validation
+If this script fails, install for diagnostics
+****
+
+
+[3/392] Generating src/util/format/u_format_gen.h with a custom command (wrapped by meson to capture output)
+[4/392] Generating src/util/format/u_format_pack.h with a custom command (wrapped by meson to capture output)
+[5/392] Generating src/compiler/builtin_types.h with a custom command
+[6/392] Generating src/compiler/nir/nir_builder_opcodes.h with a custom command (wrapped by meson to capture output)
+[7/392] Generating src/compiler/ir_expression_operation.h with a custom command (wrapped by meson to capture output)
+[8/392] Generating src/compiler/nir/nir_opcodes.h with a custom command (wrapped by meson to capture output)
+[9/392] Generating src/compiler/nir/nir_constant_expressions.c with a custom command (wrapped by meson to capture output)
+[10/392] Generating src/util/format/u_format_table.c with a custom command (wrapped by meson to capture output)
+[11/392] Generating src/compiler/nir/nir_intrinsics.h with a custom command
+[12/392] Generating src/compiler/nir/nir_opcodes.c with a custom command (wrapped by meson to capture output)
+[13/392] Generating src/compiler/nir/nir_intrinsic.c with a custom command
+[14/392] Generating src/compiler/nir/nir_intrinsics_indices.h with a custom command
+[15/392] Compiling C object src/c11/impl/libmesa_util_c11.a.p/time.c.o
+[16/392] Generating src/compiler/spirv/vtn_gather_types.c with a custom command
+[17/392] Compiling C object src/c11/impl/libmesa_util_c11.a.p/threads_posix.c.o
+[18/392] Generating src/compiler/spirv/vtn_generator_ids.h with a custom command
+[19/392] Generating src/compiler/spirv/spirv_info with a custom command
+[20/392] Compiling C object src/util/blake3/libblake3.a.p/blake3_sse2_x86-64_unix.S.o
+[21/392] Compiling C object src/util/blake3/libblake3.a.p/blake3_sse41_x86-64_unix.S.o
+[22/392] Compiling C object src/util/blake3/libblake3.a.p/blake3_avx2_x86-64_unix.S.o
+[23/392] Compiling C object src/util/blake3/libblake3.a.p/blake3_avx512_x86-64_unix.S.o
+[24/392] Compiling C object src/util/blake3/libblake3.a.p/blake3_portable.c.o
+[25/392] Compiling C object src/util/libmesa_util_clflush.a.p/cache_ops_x86.c.o
+[26/392] Compiling C object src/util/libmesa_util_clflushopt.a.p/cache_ops_x86_clflushopt.c.o
+[27/392] Compiling C object src/util/libmesa_util_simd.a.p/streaming-load-memcpy.c.o
+[28/392] Compiling C object src/util/blake3/libblake3.a.p/blake3.c.o
+[29/392] Compiling C object src/util/libmesa_util.a.p/bitscan.c.o
+[30/392] Compiling C object src/util/libmesa_util.a.p/anon_file.c.o
+[31/392] Generating src/util/format_srgb with a custom command (wrapped by meson to capture output)
+[32/392] Compiling C object src/util/libmesa_util.a.p/build_id.c.o
+[33/392] Compiling C object src/util/libmesa_util.a.p/meson-generated_.._format_srgb.c.o
+[34/392] Compiling C object src/util/libmesa_util.a.p/blob.c.o
+[35/392] Compiling C object src/util/libmesa_util.a.p/cnd_monotonic.c.o
+[36/392] Compiling C object src/util/libmesa_util.a.p/compress.c.o
+[37/392] Compiling C object src/util/libmesa_util.a.p/crc32.c.o
+[38/392] Compiling C object src/util/blake3/libblake3.a.p/blake3_dispatch.c.o
+[39/392] Compiling C object src/util/libmesa_util.a.p/thread_sched.c.o
+[40/392] Compiling C object src/util/libmesa_util.a.p/double.c.o
+[41/392] Compiling C object src/util/libmesa_util.a.p/dag.c.o
+[42/392] Compiling C object src/util/libmesa_util.a.p/float8.c.o
+[43/392] Compiling C object src/util/libmesa_util.a.p/fast_idiv_by_const.c.o
+[44/392] Compiling C object src/util/libmesa_util.a.p/disk_cache.c.o
+[45/392] Compiling C object src/util/libmesa_util.a.p/futex.c.o
+[46/392] Compiling C object src/util/libmesa_util.a.p/half_float.c.o
+[47/392] Compiling C object src/util/libmesa_util.a.p/helpers.c.o
+[48/392] Compiling C object src/util/libmesa_util.a.p/fossilize_db.c.o
+[49/392] Compiling C object src/util/libmesa_util.a.p/disk_cache_os.c.o
+[50/392] Compiling C object src/util/libmesa_util.a.p/lut.c.o
+[51/392] Compiling C object src/util/libmesa_util.a.p/u_idalloc.c.o
+[52/392] Compiling C object src/util/libmesa_util.a.p/memstream.c.o
+[53/392] Compiling C object src/util/libmesa_util.a.p/os_time.c.o
+[54/392] Compiling C object src/util/libmesa_util.a.p/hash_table.c.o
+[55/392] Compiling C object src/util/libmesa_util.a.p/log.c.o
+[56/392] Compiling C object src/util/libmesa_util.a.p/os_file.c.o
+[57/392] Compiling C object src/util/libmesa_util.a.p/mesa-blake3.c.o
+[58/392] Compiling C object src/util/libmesa_util.a.p/os_file_notify.c.o
+[59/392] Compiling C object src/util/libmesa_util.a.p/os_socket.c.o
+[60/392] Compiling C object src/util/libmesa_util.a.p/os_misc.c.o
+[61/392] Compiling C object src/util/libmesa_util.a.p/os_memory_fd.c.o
+[62/392] Compiling C object src/util/libmesa_util.a.p/u_process.c.o
+[63/392] Compiling C object src/util/libmesa_util.a.p/pb_slab.c.o
+[64/392] Compiling C object src/util/libmesa_util.a.p/rwlock.c.o
+[65/392] Compiling C object src/util/libmesa_util.a.p/rand_xor.c.o
+[66/392] Compiling C object src/util/libmesa_util.a.p/range_minimum_query.c.o
+[67/392] Compiling C++ object src/util/libmesa_util.a.p/u_qsort.cpp.o
+[68/392] Compiling C object src/util/libmesa_util.a.p/rb_tree.c.o
+[69/392] Compiling C object src/util/libmesa_util.a.p/perf_u_trace.c.o
+[70/392] Compiling C object src/util/libmesa_util.a.p/register_allocate.c.o
+[71/392] Compiling C object src/util/libmesa_util.a.p/simple_mtx.c.o
+[72/392] Compiling C object src/util/libmesa_util.a.p/ralloc.c.o
+[73/392] Compiling C object src/util/libmesa_util.a.p/set.c.o
+[74/392] Compiling C object src/util/libmesa_util.a.p/slab.c.o
+[75/392] Compiling C object src/util/libmesa_util.a.p/rgtc.c.o
+[76/392] Compiling C object src/util/libmesa_util.a.p/strndup.c.o
+[77/392] Compiling C object src/util/libmesa_util.a.p/string_buffer.c.o
+[78/392] Compiling C object src/util/libmesa_util.a.p/sparse_array.c.o
+[79/392] Compiling C object src/util/libmesa_util.a.p/strtod.c.o
+[80/392] Compiling C++ object src/util/libmesa_util.a.p/texcompress_astc_luts_wrap.cpp.o
+[81/392] Compiling C object src/util/libmesa_util.a.p/u_atomic.c.o
+[82/392] Compiling C object src/util/libmesa_util.a.p/u_call_once.c.o
+[83/392] Compiling C object src/util/libmesa_util.a.p/softfloat.c.o
+[84/392] Compiling C object src/util/libmesa_util.a.p/u_dl.c.o
+[85/392] Compiling C object src/util/libmesa_util.a.p/u_dynarray.c.o
+[86/392] Compiling C object src/util/libmesa_util.a.p/u_hash_table.c.o
+[87/392] Compiling C object src/util/libmesa_util.a.p/u_range_remap.c.o
+[88/392] Compiling C object src/util/libmesa_util.a.p/u_queue.c.o
+[89/392] Compiling C object src/util/libmesa_util.a.p/u_string.c.o
+[90/392] Compiling C object src/util/libmesa_util.a.p/u_shader_variant_cache.c.o
+[91/392] Compiling C object src/util/libmesa_util.a.p/u_thread.c.o
+[92/392] Compiling C++ object src/util/libmesa_util.a.p/texcompress_astc_luts.cpp.o
+[93/392] Compiling C object src/util/libmesa_util.a.p/u_vector.c.o
+[94/392] Compiling C object src/util/libmesa_util.a.p/u_math.c.o
+[95/392] Compiling C object src/util/libmesa_util.a.p/u_mm.c.o
+[96/392] Compiling C object src/util/libmesa_util.a.p/u_cpu_detect.c.o
+[97/392] Compiling C object src/util/libmesa_util.a.p/u_debug.c.o
+[98/392] Compiling C object src/util/libmesa_util.a.p/u_debug_memory.c.o
+[99/392] Compiling C object src/util/libmesa_util.a.p/vl_zscan_data.c.o
+[100/392] Compiling C object src/util/libmesa_util.a.p/u_worklist.c.o
+[101/392] Compiling C++ object src/util/libmesa_util.a.p/texcompress_astc.cpp.o
+[102/392] Compiling C object src/util/libmesa_util.a.p/vma.c.o
+[103/392] Compiling C object src/util/libmesa_util.a.p/mesa_cache_db_multipart.c.o
+[104/392] Compiling C object src/util/libmesa_util.a.p/u_printf.c.o
+[105/392] Compiling C object src/util/libmesa_util.a.p/format_u_format.c.o
+[106/392] Compiling C object src/util/libmesa_util.a.p/mesa_cache_db.c.o
+[107/392] Compiling C object src/util/libmesa_util.a.p/format_u_format_etc.c.o
+[108/392] Compiling C object src/util/libmesa_util.a.p/format_u_format_latc.c.o
+[109/392] Compiling C object src/util/libmesa_util.a.p/format_u_format_rgtc.c.o
+[110/392] Compiling C object src/util/libmesa_util.a.p/format_u_format_fxt1.c.o
+[111/392] Compiling C object src/util/libmesa_util.a.p/format_u_format_bptc.c.o
+[112/392] Compiling C object src/util/libmesa_util.a.p/format_u_format_unpack_neon.c.o
+[113/392] Compiling C object src/util/libmesa_util.a.p/format_u_format_other.c.o
+[114/392] Compiling C object src/util/libmesa_util.a.p/format_u_format_tests.c.o
+[115/392] Compiling C object src/util/libmesa_util.a.p/u_debug_stack.c.o
+[116/392] Compiling C object src/util/libmesa_util.a.p/u_debug_symbol.c.o
+[117/392] Compiling C object src/compiler/libcompiler.a.p/meson-generated_.._builtin_types.c.o
+[118/392] Compiling C object src/util/libmesa_util.a.p/format_u_format_zs.c.o
+[119/392] Compiling C object src/compiler/libcompiler.a.p/shader_enums.c.o
+[120/392] Compiling C object src/compiler/nir/libnir.a.p/meson-generated_.._nir_opcodes.c.o
+[121/392] Compiling C object src/util/libmesa_util.a.p/format_u_format_s3tc.c.o
+[122/392] Compiling C object src/compiler/nir/libnir.a.p/meson-generated_.._nir_intrinsics.c.o
+[123/392] Compiling C object src/compiler/libcompiler.a.p/glsl_types.c.o
+[124/392] Compiling C object src/util/libmesa_util.a.p/format_u_format_yuv.c.o
+[125/392] Compiling C object src/compiler/nir/libnir.a.p/nir.c.o
+[126/392] Compiling C object src/compiler/nir/libnir.a.p/nir_builtin_builder.c.o
+[127/392] Compiling C object src/compiler/nir/libnir.a.p/nir_builder.c.o
+[128/392] Compiling C object src/compiler/nir/libnir.a.p/nir_convert_address_format.c.o
+[129/392] Compiling C object src/compiler/nir/libnir.a.p/nir_clone.c.o
+[130/392] Compiling C object src/compiler/nir/libnir.a.p/nir_clip_cull_distance_io_utils.c.o
+[131/392] Compiling C object src/compiler/nir/libnir.a.p/nir_control_flow.c.o
+[132/392] Compiling C object src/compiler/nir/libnir.a.p/nir_dominance.c.o
+[133/392] Compiling C object src/compiler/nir/libnir.a.p/nir_dominance_lca.c.o
+[134/392] Compiling C object src/compiler/nir/libnir.a.p/nir_fixup_is_exported.c.o
+[135/392] Compiling C object src/compiler/nir/libnir.a.p/nir_divergence_analysis.c.o
+[136/392] Compiling C object src/compiler/nir/libnir.a.p/nir_deref.c.o
+[137/392] Compiling C object src/compiler/nir/libnir.a.p/nir_format_convert.c.o
+[138/392] Compiling C object src/compiler/nir/libnir.a.p/nir_from_ssa.c.o
+[139/392] Compiling C object src/compiler/nir/libnir.a.p/nir_functions.c.o
+[140/392] Compiling C object src/compiler/nir/libnir.a.p/nir_gather_info.c.o
+[141/392] Compiling C object src/compiler/nir/libnir.a.p/nir_gather_types.c.o
+[142/392] Compiling C object src/compiler/nir/libnir.a.p/nir_gather_tcs_info.c.o
+[143/392] Compiling C object src/compiler/nir/libnir.a.p/nir_gather_xfb_info.c.o
+[144/392] Compiling C object src/compiler/nir/libnir.a.p/nir_gs_count_vertices.c.o
+[145/392] Compiling C object src/compiler/nir/libnir.a.p/nir_gather_output_deps.c.o
+[146/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_group_loads.c.o
+[147/392] Compiling C object src/compiler/nir/libnir.a.p/nir_inline_uniforms.c.o
+[148/392] Compiling C object src/compiler/nir/libnir.a.p/nir_inline_sysval.c.o
+[149/392] Compiling C object src/compiler/nir/libnir.a.p/nir_instr_set.c.o
+[150/392] Compiling C object src/compiler/nir/libnir.a.p/nir_io_add_xfb_info.c.o
+[151/392] Compiling C object src/compiler/nir/libnir.a.p/nir_legacy.c.o
+[152/392] Compiling C object src/compiler/nir/libnir.a.p/nir_liveness.c.o
+[153/392] Compiling C object src/compiler/nir/libnir.a.p/nir_linking_helpers.c.o
+[154/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_abort.c.o
+[155/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_alu.c.o
+[156/392] Compiling C object src/compiler/nir/libnir.a.p/nir_loop_analyze.c.o
+[157/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_alpha.c.o
+[158/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_amul.c.o
+[159/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_alu_width.c.o
+[160/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_atomics_to_ssbo.c.o
+[161/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_bitmap.c.o
+[162/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_array_deref_of_vec.c.o
+[163/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_bool_to_float.c.o
+[164/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_bool_to_int32.c.o
+[165/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_calls_to_builtins.c.o
+[166/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_cl_images.c.o
+[167/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_clamp_color_outputs.c.o
+[168/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_blend.c.o
+[169/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_clip.c.o
+[170/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_clip_halfz.c.o
+[171/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_clip_disable.c.o
+[172/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_const_arrays_to_uniforms.c.o
+[173/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_convert_alu_types.c.o
+[174/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_continue_constructs.c.o
+[175/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_discard_if.c.o
+[176/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_variable_initializers.c.o
+[177/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_double_ops.c.o
+[178/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_fb_read.c.o
+[179/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_flatshade.c.o
+[180/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_explicit_io.c.o
+[181/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_flrp.c.o
+[182/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_floats.c.o
+[183/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_cooperative_matrix.c.o
+[184/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_fragcoord_wtrans.c.o
+[185/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_frag_coord_to_pixel_coord.c.o
+[186/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_fp16_conv.c.o
+[187/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_fragcolor.c.o
+[188/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_global_vars_to_local.c.o
+[189/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_frexp.c.o
+[190/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_halt_to_return.c.o
+[191/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_helper_writes.c.o
+[192/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_goto_ifs.c.o
+[193/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_gs_intrinsics.c.o
+[194/392] Generating src/compiler/nir/nir_opt_algebraic with a custom command
+[195/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_load_const_to_scalar.c.o
+[196/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_locals_to_regs.c.o
+[197/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_image.c.o
+[198/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_idiv.c.o
+[199/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_image_atomics_to_global.c.o
+[200/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_indirect_derefs_to_if_else_trees.c.o
+[201/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_input_attachments.c.o
+[202/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_interpolation.c.o
+[203/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_int_to_float.c.o
+[204/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_int64.c.o
+[205/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_io_array_vars_to_elements.c.o
+[206/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_io_indirect_loads.c.o
+[207/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_io.c.o
+[208/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_io_vars_to_temporaries.c.o
+[209/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_io_vars_to_scalar.c.o
+[210/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_is_helper_invocation.c.o
+[211/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_io_to_scalar.c.o
+[212/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_multiview.c.o
+[213/392] Compiling C object src/compiler/nir/libnir.a.p/meson-generated_.._nir_opt_algebraic.c.o
+[214/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_memcpy.c.o
+[215/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_mediump.c.o
+[216/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_memory_model.c.o
+[217/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_non_uniform_access.c.o
+[218/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_packing.c.o
+[219/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_patch_vertices.c.o
+[220/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_passthrough_edgeflags.c.o
+[221/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_pntc_ytransform.c.o
+[222/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_phis_to_scalar.c.o
+[223/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_mem_access_bit_sizes.c.o
+[224/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_point_smooth.c.o
+[225/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_point_size.c.o
+[226/392] Compiling C object src/util/libmesa_util.a.p/meson-generated_.._format_u_format_table.c.o
+[227/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_poly_line_smooth.c.o
+[228/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_returns.c.o
+[229/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_reg_intrinsics_to_ssa.c.o
+[230/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_printf.c.o
+[231/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_samplers.c.o
+[232/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_sample_shading.c.o
+[233/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_robust_access.c.o
+[234/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_readonly_images_to_tex.c.o
+[235/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_scratch_to_var.c.o
+[236/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_scratch.c.o
+[237/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_single_sampled.c.o
+[238/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_ssbo.c.o
+[239/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_task_shader.c.o
+[240/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_tess_coord_z.c.o
+[241/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_terminate_to_demote.c.o
+[242/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_system_values.c.o
+[243/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_tex_shadow.c.o
+[244/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_texcoord_replace.c.o
+[245/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_texcoord_replace_late.c.o
+[246/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_two_sided_color.c.o
+[247/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_subgroups.c.o
+[248/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_undef_to_zero.c.o
+[249/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_shader_calls.c.o
+[250/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_vec3_to_vec4.c.o
+[251/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_var_copies.c.o
+[252/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_view_index_to_device_index.c.o
+[253/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_viewport_transform.c.o
+[254/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_vars_to_ssa.c.o
+[255/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_vec_to_regs.c.o
+[256/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_wpos_center.c.o
+[257/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_wpos_ytransform.c.o
+[258/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_xfb_to_stores.c.o
+[259/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_wrmasks.c.o
+[260/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_tex.c.o
+[261/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_bit_size.c.o
+[262/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_sysvals_to_varyings.c.o
+[263/392] Compiling C object src/compiler/nir/libnir.a.p/nir_metadata.c.o
+[264/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_uniforms_to_ubo.c.o
+[265/392] Compiling C object src/compiler/nir/libnir.a.p/nir_mod_analysis.c.o
+[266/392] Compiling C object src/compiler/nir/libnir.a.p/nir_move_output_stores_to_end.c.o
+[267/392] Compiling C object src/compiler/nir/libnir.a.p/nir_move_vec_src_uses_to_dest.c.o
+[268/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_ubo_vec4.c.o
+[269/392] Compiling C object src/compiler/nir/libnir.a.p/nir_normalize_cubemap_coords.c.o
+[270/392] Compiling C object src/compiler/nir/libnir.a.p/nir_normalize_sin_cos.c.o
+[271/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_access.c.o
+[272/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_workgroup_size.c.o
+[273/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_barriers.c.o
+[274/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_clip_cull_const.c.o
+[275/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_barycentric.c.o
+[276/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_comparison_pre.c.o
+[277/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_copy_propagate.c.o
+[278/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_cse.c.o
+[279/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_call.c.o
+[280/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_combine_stores.c.o
+[281/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_constant_folding.c.o
+[282/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_dce.c.o
+[283/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_find_array_copies.c.o
+[284/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_dead_cf.c.o
+[285/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_dead_write_vars.c.o
+[286/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_copy_prop_vars.c.o
+[287/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_fp_math_ctrl.c.o
+[288/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_fragdepth.c.o
+[289/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_frag_coord_to_pixel_coord.c.o
+[290/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_generate_bfi.c.o
+[291/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_idiv_const.c.o
+[292/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_licm.c.o
+[293/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_if.c.o
+[294/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_intrinsics.c.o
+[295/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_gcm.c.o
+[296/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_load_skip_helpers.c.o
+[297/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_large_constants.c.o
+[298/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_move.c.o
+[299/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_loop.c.o
+[300/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_memcpy.c.o
+[301/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_loop_unroll.c.o
+[302/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_move_discards_to_top.c.o
+[303/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_mqsad.c.o
+[304/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_non_uniform_access.c.o
+[305/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_offsets.c.o
+[306/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_peephole_select.c.o
+[307/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_move_to_top.c.o
+[308/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_phi_precision.c.o
+[309/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_phi_to_bool.c.o
+[310/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_load_store_vectorize.c.o
+[311/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_ray_queries.c.o
+[312/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_preamble.c.o
+[313/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_reassociate.c.o
+[314/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_reassociate_bfi.c.o
+[315/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_rematerialize_compares.c.o
+[316/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_remove_phis.c.o
+[317/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_sink.c.o
+[318/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_scalar_array_vars_to_vec.c.o
+[319/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_shrink_vectors.c.o
+[320/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_shrink_stores.c.o
+[321/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_uadd_carry.c.o
+[322/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_uniform_atomics.c.o
+[323/392] Compiling C object src/compiler/nir/libnir.a.p/meson-generated_.._nir_constant_expressions.c.o
+[324/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_undef.c.o
+[325/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_shared_vars_to_subgroup.c.o
+[326/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_uniform_subgroup.c.o
+[327/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_vectorize_io.c.o
+[328/392] Compiling C object src/compiler/nir/libnir.a.p/nir_passthrough_gs.c.o
+[329/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_vectorize_io_vars.c.o
+[330/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_uub.c.o
+[331/392] Compiling C object src/compiler/nir/libnir.a.p/nir_passthrough_tcs.c.o
+[332/392] Compiling C object src/compiler/nir/libnir.a.p/nir_phi_builder.c.o
+[333/392] Compiling C object src/compiler/nir/libnir.a.p/nir_propagate_invariant.c.o
+[334/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_vectorize.c.o
+[335/392] Compiling C object src/compiler/nir/libnir.a.p/nir_remove_dead_variables.c.o
+[336/392] Compiling C object src/compiler/nir/libnir.a.p/nir_recompute_io_bases.c.o
+[337/392] Compiling C object src/compiler/nir/libnir.a.p/nir_remove_tex_shadow.c.o
+[338/392] Compiling C object src/compiler/nir/libnir.a.p/nir_remove_outputs.c.o
+[339/392] Compiling C object src/compiler/nir/libnir.a.p/nir_repair_ssa.c.o
+[340/392] Compiling C object src/compiler/nir/libnir.a.p/nir_scale_fdiv.c.o
+[341/392] Compiling C object src/compiler/nir/libnir.a.p/nir_separate_merged_clip_cull_io.c.o
+[342/392] Compiling C object src/compiler/nir/libnir.a.p/nir_schedule.c.o
+[343/392] Compiling C object src/compiler/nir/libnir.a.p/nir_search.c.o
+[344/392] Compiling C object src/compiler/nir/libnir.a.p/nir_print.c.o
+[345/392] Compiling C object src/compiler/nir/libnir.a.p/nir_shader_bisect.c.o
+[346/392] Compiling C object src/compiler/nir/libnir.a.p/nir_range_analysis.c.o
+[347/392] Compiling C object src/compiler/nir/libnir.a.p/nir_split_conversions.c.o
+[348/392] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_varyings.c.o
+[349/392] Compiling C object src/compiler/nir/libnir.a.p/nir_split_64bit_vec3_and_vec4.c.o
+[350/392] Compiling C object src/compiler/nir/libnir.a.p/nir_split_per_member_structs.c.o
+[351/392] Compiling C object src/compiler/nir/libnir.a.p/nir_sweep.c.o
+[352/392] Compiling C object src/compiler/nir/libnir.a.p/nir_split_var_copies.c.o
+[353/392] Compiling C object src/compiler/nir/libnir.a.p/nir_to_lcssa.c.o
+[354/392] Compiling C object src/compiler/nir/libnir.a.p/nir_validate.c.o
+[355/392] Compiling C object src/compiler/nir/libnir.a.p/nir_use_dominance.c.o
+[356/392] Compiling C object src/compiler/nir/libnir.a.p/nir_trivialize_registers.c.o
+[357/392] Compiling C object src/compiler/nir/libnir.a.p/nir_worklist.c.o
+[358/392] Compiling C object src/compiler/nir/libnir.a.p/nir_serialize.c.o
+[359/392] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_atomics.c.o
+[360/392] Compiling C object src/compiler/nir/libnir.a.p/nir_split_vars.c.o
+[361/392] Compiling C object src/compiler/spirv/libvtn.a.p/meson-generated_.._spirv_info.c.o
+[362/392] Compiling C object src/compiler/spirv/libvtn.a.p/meson-generated_.._vtn_gather_types.c.o
+[363/392] Compiling C object src/compiler/spirv/libvtn.a.p/gl_spirv.c.o
+[364/392] Compiling C object src/compiler/nir/libnir.a.p/nir_unlower_io_to_vars.c.o
+[365/392] Compiling C object src/compiler/spirv/libvtn.a.p/vtn_amd.c.o
+[366/392] Compiling C object src/compiler/spirv/libvtn.a.p/vtn_cfg.c.o
+[367/392] Compiling C object src/compiler/spirv/libvtn.a.p/vtn_debug.c.o
+[368/392] Compiling C object src/compiler/spirv/libvtn.a.p/vtn_alu.c.o
+[369/392] Compiling C object src/compiler/spirv/libvtn.a.p/vtn_constants.c.o
+[370/392] Compiling C object src/compiler/spirv/libvtn.a.p/vtn_cmat.c.o
+[371/392] Compiling C object src/compiler/spirv/libvtn.a.p/vtn_subgroup.c.o
+[372/392] Compiling C object src/compiler/spirv/libvtn.a.p/vtn_glsl450.c.o
+[373/392] Compiling C object src/compiler/clc/liblibmesaclc.a.p/clc.c.o
+[374/392] Linking static target src/c11/impl/libmesa_util_c11.a
+[375/392] Linking static target src/util/blake3/libblake3.a
+[376/392] Linking static target src/util/libmesa_util_clflush.a
+[377/392] Linking static target src/util/libmesa_util_clflushopt.a
+[378/392] Linking static target src/util/libmesa_util_simd.a
+[379/392] Linking static target src/util/libmesa_util.a
+[380/392] Linking static target src/compiler/libcompiler.a
+[381/392] Compiling C object src/compiler/spirv/libvtn.a.p/vtn_structured_cfg.c.o
+[382/392] Linking static target src/compiler/nir/libnir.a
+[383/392] Compiling C object src/compiler/clc/mesa_clc.p/mesa_clc.c.o
+[384/392] Compiling C object src/compiler/spirv/libvtn.a.p/vtn_opencl.c.o
+[385/392] Compiling C object src/compiler/spirv/vtn_bindgen2.p/vtn_bindgen2.c.o
+[386/392] Compiling C object src/compiler/spirv/libvtn.a.p/spirv_to_nir.c.o
+[387/392] Compiling C object src/compiler/spirv/libvtn.a.p/vtn_variables.c.o
+[388/392] Linking static target src/compiler/spirv/libvtn.a
+[389/392] Linking target src/compiler/spirv/vtn_bindgen2
+[390/392] Compiling C++ object src/compiler/clc/liblibmesaclc.a.p/clc_helpers.cpp.o
+[391/392] Linking static target src/compiler/clc/liblibmesaclc.a
+[392/392] Linking target src/compiler/clc/mesa_clc

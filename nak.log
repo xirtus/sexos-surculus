@@ -1,0 +1,398 @@
+ninja: Entering directory `/home/runner/work/_temp/nvk-pilot/mesa-build'
+[1/389] Generating src/compiler/builtin_types.h with a custom command
+[2/389] Generating src/compiler/nir/nir_opcodes.h with a custom command (wrapped by meson to capture output)
+[3/389] Generating src/compiler/ir_expression_operation.h with a custom command (wrapped by meson to capture output)
+[4/389] Generating src/compiler/nir/nir_builder_opcodes.h with a custom command (wrapped by meson to capture output)
+[5/389] Generating src/compiler/nir/nir_intrinsics.h with a custom command
+[6/389] Compiling Rust source ../mesa-26.3.3/subprojects/unicode-ident-1.0.12/src/lib.rs
+[7/389] Generating src/compiler/nir/nir_intrinsics_indices.h with a custom command
+[8/389] Generating src/util/format/u_format_table.c with a custom command (wrapped by meson to capture output)
+[9/389] Compiling C object src/c11/impl/libmesa_util_c11.a.p/time.c.o
+[10/389] Compiling C object src/c11/impl/libmesa_util_c11.a.p/threads_posix.c.o
+[11/389] Compiling C object src/util/blake3/libblake3.a.p/blake3.c.o
+[12/389] Compiling C object src/util/blake3/libblake3.a.p/blake3_dispatch.c.o
+[13/389] Generating src/util/format_srgb with a custom command (wrapped by meson to capture output)
+[14/389] Compiling Rust source ../mesa-26.3.3/subprojects/proc-macro2-1.0.86/src/lib.rs
+[15/389] Compiling C object src/util/blake3/libblake3.a.p/blake3_sse2_x86-64_unix.S.o
+[16/389] Compiling C object src/util/blake3/libblake3.a.p/blake3_sse41_x86-64_unix.S.o
+[17/389] Compiling C object src/util/blake3/libblake3.a.p/blake3_avx2_x86-64_unix.S.o
+[18/389] Compiling C object src/util/blake3/libblake3.a.p/blake3_avx512_x86-64_unix.S.o
+[19/389] Compiling C object src/util/blake3/libblake3.a.p/blake3_portable.c.o
+[20/389] Compiling C object src/util/libmesa_util_clflushopt.a.p/cache_ops_x86_clflushopt.c.o
+[21/389] Compiling C object src/util/libmesa_util_clflush.a.p/cache_ops_x86.c.o
+[22/389] Compiling C object src/util/libmesa_util.a.p/meson-generated_.._format_srgb.c.o
+[23/389] Compiling C object src/util/libmesa_util_simd.a.p/streaming-load-memcpy.c.o
+[24/389] Compiling C object src/util/libmesa_util.a.p/bitscan.c.o
+[25/389] Compiling C object src/util/libmesa_util.a.p/anon_file.c.o
+[26/389] Compiling C object src/util/libmesa_util.a.p/build_id.c.o
+[27/389] Compiling C object src/util/libmesa_util.a.p/blob.c.o
+[28/389] Compiling C object src/util/libmesa_util.a.p/cnd_monotonic.c.o
+[29/389] Compiling C object src/util/libmesa_util.a.p/compress.c.o
+[30/389] Compiling C object src/util/libmesa_util.a.p/thread_sched.c.o
+[31/389] Compiling C object src/util/libmesa_util.a.p/crc32.c.o
+[32/389] Compiling C object src/util/libmesa_util.a.p/disk_cache.c.o
+[33/389] Compiling C object src/util/libmesa_util.a.p/dag.c.o
+[34/389] Compiling C object src/util/libmesa_util.a.p/disk_cache_os.c.o
+[35/389] Compiling C object src/util/libmesa_util.a.p/double.c.o
+[36/389] Compiling C object src/util/libmesa_util.a.p/fast_idiv_by_const.c.o
+[37/389] Compiling C object src/util/libmesa_util.a.p/float8.c.o
+[38/389] Compiling C object src/util/libmesa_util.a.p/futex.c.o
+[39/389] Compiling C object src/util/libmesa_util.a.p/fossilize_db.c.o
+[40/389] Compiling C object src/util/libmesa_util.a.p/half_float.c.o
+[41/389] Compiling C object src/util/libmesa_util.a.p/helpers.c.o
+[42/389] Compiling C object src/util/libmesa_util.a.p/u_idalloc.c.o
+[43/389] Generating bindings for Rust src/compiler/rust/rustmod-bindgen-bindings.h
+[44/389] Compiling C object src/util/libmesa_util.a.p/hash_table.c.o
+[45/389] Compiling C object src/util/libmesa_util.a.p/log.c.o
+[46/389] Compiling C object src/util/libmesa_util.a.p/lut.c.o
+[47/389] Compiling C object src/util/libmesa_util.a.p/memstream.c.o
+[48/389] Compiling C object src/util/libmesa_util.a.p/os_file.c.o
+[49/389] Compiling C object src/util/libmesa_util.a.p/mesa-blake3.c.o
+[50/389] Compiling C object src/util/libmesa_util.a.p/os_file_notify.c.o
+[51/389] Compiling C object src/util/libmesa_util.a.p/os_memory_fd.c.o
+[52/389] Compiling C object src/util/libmesa_util.a.p/os_socket.c.o
+[53/389] Compiling C object src/util/libmesa_util.a.p/u_process.c.o
+../mesa-26.3.3/src/util/u_process.c:186:9: warning: Warning: Per application configuration won't work with your OS version. [-W#pragma-messages]
+  186 | #pragma message ( "Warning: Per application configuration won't work with your OS version." )
+      |         ^
+1 warning generated.
+[54/389] Compiling C object src/util/libmesa_util.a.p/pb_slab.c.o
+[55/389] Compiling C object src/util/libmesa_util.a.p/rwlock.c.o
+[56/389] Compiling C object src/util/libmesa_util.a.p/perf_u_trace.c.o
+[57/389] Compiling C object src/util/libmesa_util.a.p/rand_xor.c.o
+[58/389] Compiling C object src/util/libmesa_util.a.p/range_minimum_query.c.o
+[59/389] Compiling C object src/util/libmesa_util.a.p/ralloc.c.o
+[60/389] Compiling C object src/util/libmesa_util.a.p/rb_tree.c.o
+[61/389] Compiling C object src/util/libmesa_util.a.p/register_allocate.c.o
+[62/389] Compiling C object src/util/libmesa_util.a.p/rgtc.c.o
+[63/389] Compiling C++ object src/util/libmesa_util.a.p/u_qsort.cpp.o
+[64/389] Compiling C object src/util/libmesa_util.a.p/simple_mtx.c.o
+[65/389] Compiling C object src/util/libmesa_util.a.p/slab.c.o
+[66/389] Compiling C object src/util/libmesa_util.a.p/set.c.o
+[67/389] Compiling C object src/util/libmesa_util.a.p/string_buffer.c.o
+[68/389] Compiling C object src/util/libmesa_util.a.p/sparse_array.c.o
+[69/389] Compiling C object src/util/libmesa_util.a.p/strndup.c.o
+[70/389] Compiling C object src/util/libmesa_util.a.p/strtod.c.o
+[71/389] Compiling C object src/util/libmesa_util.a.p/softfloat.c.o
+[72/389] Compiling C++ object src/util/libmesa_util.a.p/texcompress_astc.cpp.o
+[73/389] Compiling C object src/util/libmesa_util.a.p/u_atomic.c.o
+[74/389] Compiling C object src/util/libmesa_util.a.p/u_call_once.c.o
+[75/389] Compiling C++ object src/util/libmesa_util.a.p/texcompress_astc_luts_wrap.cpp.o
+[76/389] Compiling C object src/util/libmesa_util.a.p/u_dl.c.o
+[77/389] Compiling C object src/util/libmesa_util.a.p/u_dynarray.c.o
+[78/389] Compiling C object src/util/libmesa_util.a.p/u_hash_table.c.o
+[79/389] Compiling C object src/util/libmesa_util.a.p/u_range_remap.c.o
+[80/389] Compiling C object src/util/libmesa_util.a.p/u_queue.c.o
+[81/389] Compiling C object src/util/libmesa_util.a.p/u_string.c.o
+[82/389] Compiling C++ object src/util/libmesa_util.a.p/texcompress_astc_luts.cpp.o
+[83/389] Compiling C object src/util/libmesa_util.a.p/u_shader_variant_cache.c.o
+[84/389] Compiling C object src/util/libmesa_util.a.p/u_thread.c.o
+../mesa-26.3.3/src/util/u_thread.c:118:2: warning: Not sure how to call pthread_setname_np [-W#warnings]
+  118 | #warning Not sure how to call pthread_setname_np
+      |  ^
+1 warning generated.
+[85/389] Compiling C object src/util/libmesa_util.a.p/u_vector.c.o
+[86/389] Compiling C object src/util/libmesa_util.a.p/u_mm.c.o
+[87/389] Compiling C object src/util/libmesa_util.a.p/u_math.c.o
+[88/389] Compiling C object src/util/libmesa_util.a.p/u_debug_memory.c.o
+[89/389] Compiling C object src/util/libmesa_util.a.p/u_debug.c.o
+[90/389] Compiling C object src/util/libmesa_util.a.p/u_cpu_detect.c.o
+[91/389] Compiling C object src/util/libmesa_util.a.p/u_worklist.c.o
+[92/389] Compiling C object src/util/libmesa_util.a.p/vl_zscan_data.c.o
+[93/389] Compiling C object src/util/libmesa_util.a.p/vma.c.o
+[94/389] Compiling C object src/util/libmesa_util.a.p/u_printf.c.o
+[95/389] Compiling C object src/util/libmesa_util.a.p/mesa_cache_db_multipart.c.o
+[96/389] Compiling C object src/util/libmesa_util.a.p/mesa_cache_db.c.o
+[97/389] Compiling C object src/util/libmesa_util.a.p/format_u_format_etc.c.o
+[98/389] Compiling C object src/util/libmesa_util.a.p/format_u_format.c.o
+[99/389] Compiling C object src/util/libmesa_util.a.p/format_u_format_latc.c.o
+[100/389] Compiling C object src/util/libmesa_util.a.p/format_u_format_fxt1.c.o
+[101/389] Compiling C object src/util/libmesa_util.a.p/format_u_format_other.c.o
+[102/389] Compiling C object src/util/libmesa_util.a.p/format_u_format_bptc.c.o
+[103/389] Compiling C object src/util/libmesa_util.a.p/format_u_format_rgtc.c.o
+[104/389] Compiling C object src/util/libmesa_util.a.p/format_u_format_unpack_neon.c.o
+[105/389] Compiling C object src/util/libmesa_util.a.p/format_u_format_tests.c.o
+[106/389] Compiling C object src/util/libmesa_util.a.p/format_u_format_zs.c.o
+[107/389] Compiling C object src/util/libmesa_util.a.p/format_u_format_yuv.c.o
+[108/389] Compiling C object src/util/libmesa_util.a.p/u_debug_stack.c.o
+[109/389] Compiling C object src/util/libmesa_util.a.p/u_debug_symbol.c.o
+[110/389] Compiling C object src/compiler/rust/libcompiler_c_helpers.a.p/rust_helpers.c.o
+[111/389] Compiling C object src/util/libmesa_util.a.p/format_u_format_s3tc.c.o
+[112/389] Linking static target src/c11/impl/libmesa_util_c11.a
+[113/389] Linking static target src/util/blake3/libblake3.a
+[114/389] Linking static target src/util/libmesa_util_clflush.a
+[115/389] Linking static target src/util/libmesa_util_clflushopt.a
+[116/389] Linking static target src/util/libmesa_util_simd.a
+[117/389] Linking static target src/compiler/rust/libcompiler_c_helpers.a
+[118/389] Copying /home/runner/work/_temp/nvk-pilot/mesa-26.3.3/src/compiler/rust/lib.rs to src/compiler/rust/libcompiler.rlib.p/structured/lib.rs
+[119/389] Copying src/compiler/rust/bindings.rs to src/compiler/rust/libcompiler.rlib.p/structured/bindings.rs
+[120/389] Copying src/compiler/rust/bindings.c to src/compiler/rust/libcompiler.rlib.p/structured/bindings.c
+[121/389] Copying /home/runner/work/_temp/nvk-pilot/mesa-26.3.3/src/compiler/rust/as_slice.rs to src/compiler/rust/libcompiler.rlib.p/structured/as_slice.rs
+[122/389] Copying /home/runner/work/_temp/nvk-pilot/mesa-26.3.3/src/compiler/rust/bitset.rs to src/compiler/rust/libcompiler.rlib.p/structured/bitset.rs
+[123/389] Copying /home/runner/work/_temp/nvk-pilot/mesa-26.3.3/src/compiler/rust/cfg.rs to src/compiler/rust/libcompiler.rlib.p/structured/cfg.rs
+[124/389] Copying /home/runner/work/_temp/nvk-pilot/mesa-26.3.3/src/compiler/rust/dataflow.rs to src/compiler/rust/libcompiler.rlib.p/structured/dataflow.rs
+[125/389] Copying /home/runner/work/_temp/nvk-pilot/mesa-26.3.3/src/compiler/rust/depth_first_search.rs to src/compiler/rust/libcompiler.rlib.p/structured/depth_first_search.rs
+[126/389] Copying /home/runner/work/_temp/nvk-pilot/mesa-26.3.3/src/compiler/rust/enum_as_u8.rs to src/compiler/rust/libcompiler.rlib.p/structured/enum_as_u8.rs
+[127/389] Copying /home/runner/work/_temp/nvk-pilot/mesa-26.3.3/src/compiler/rust/float16.rs to src/compiler/rust/libcompiler.rlib.p/structured/float16.rs
+[128/389] Compiling Rust source ../mesa-26.3.3/subprojects/quote-1.0.35/src/lib.rs
+[129/389] Copying /home/runner/work/_temp/nvk-pilot/mesa-26.3.3/src/compiler/rust/lower_bounded.rs to src/compiler/rust/libcompiler.rlib.p/structured/lower_bounded.rs
+[130/389] Copying /home/runner/work/_temp/nvk-pilot/mesa-26.3.3/src/compiler/rust/memstream.rs to src/compiler/rust/libcompiler.rlib.p/structured/memstream.rs
+[131/389] Copying /home/runner/work/_temp/nvk-pilot/mesa-26.3.3/src/compiler/rust/nir_instr_printer.rs to src/compiler/rust/libcompiler.rlib.p/structured/nir_instr_printer.rs
+[132/389] Copying /home/runner/work/_temp/nvk-pilot/mesa-26.3.3/src/compiler/rust/nir.rs to src/compiler/rust/libcompiler.rlib.p/structured/nir.rs
+[133/389] Copying /home/runner/work/_temp/nvk-pilot/mesa-26.3.3/src/compiler/rust/smallvec.rs to src/compiler/rust/libcompiler.rlib.p/structured/smallvec.rs
+[134/389] Copying /home/runner/work/_temp/nvk-pilot/mesa-26.3.3/src/compiler/rust/union_find.rs to src/compiler/rust/libcompiler.rlib.p/structured/union_find.rs
+[135/389] Copying /home/runner/work/_temp/nvk-pilot/mesa-26.3.3/src/compiler/rust/vec_pair.rs to src/compiler/rust/libcompiler.rlib.p/structured/vec_pair.rs
+[136/389] Generating src/nouveau/headers/cl85b5.h with a custom command
+[137/389] Generating src/nouveau/headers/cl902d.h with a custom command
+[138/389] Generating src/nouveau/headers/cl9039.h with a custom command
+[139/389] Generating src/nouveau/headers/cl906f.h with a custom command
+[140/389] Generating src/nouveau/headers/cl9097.h with a custom command
+[141/389] Generating src/nouveau/headers/cl90b5.h with a custom command
+[142/389] Compiling C object src/compiler/rust/libcompiler_bindings.a.p/meson-generated_.._bindings.c.o
+[143/389] Linking static target src/compiler/rust/libcompiler_bindings.a
+[144/389] Generating src/nouveau/headers/cl90c0.h with a custom command
+[145/389] Generating src/nouveau/headers/cl91c0.h with a custom command
+[146/389] Generating src/nouveau/headers/cla040.h with a custom command
+[147/389] Generating src/nouveau/headers/cl9297.h with a custom command
+[148/389] Generating src/nouveau/headers/cla0b5.h with a custom command
+[149/389] Generating src/nouveau/headers/cla06f.h with a custom command
+[150/389] Generating src/nouveau/headers/cla140.h with a custom command
+[151/389] Generating src/nouveau/headers/cla097.h with a custom command
+[152/389] Generating src/nouveau/headers/cla16f.h with a custom command
+[153/389] Generating src/nouveau/headers/cla1c0.h with a custom command
+[154/389] Generating src/nouveau/headers/cla197.h with a custom command
+[155/389] Generating src/nouveau/headers/cla26f.h with a custom command
+[156/389] Generating src/nouveau/headers/clb06f.h with a custom command
+[157/389] Generating src/nouveau/headers/cla297.h with a custom command
+[158/389] Generating src/nouveau/headers/clb097.h with a custom command
+[159/389] Generating src/nouveau/headers/clb0b5.h with a custom command
+[160/389] Generating src/nouveau/headers/clb0c0.h with a custom command
+[161/389] Generating src/nouveau/headers/clb197.h with a custom command
+[162/389] Generating src/nouveau/headers/clb1c0.h with a custom command
+[163/389] Generating src/nouveau/headers/clc06f.h with a custom command
+[164/389] Generating src/nouveau/headers/clc097.h with a custom command
+[165/389] Generating src/nouveau/headers/clc197.h with a custom command
+[166/389] Generating src/nouveau/headers/clc1b5.h with a custom command
+[167/389] Generating src/nouveau/headers/clc1c0.h with a custom command
+[168/389] Generating src/nouveau/headers/cla0c0.h with a custom command
+[169/389] Generating src/nouveau/headers/clc0b5.h with a custom command
+[170/389] Generating src/nouveau/headers/clc0c0.h with a custom command
+[171/389] Generating src/nouveau/headers/clc36f.h with a custom command
+[172/389] Generating src/nouveau/headers/clc397.h with a custom command
+[173/389] Generating src/nouveau/headers/clc3b5.h with a custom command
+[174/389] Generating src/nouveau/headers/clc3c0.h with a custom command
+[175/389] Generating src/nouveau/headers/clc46f.h with a custom command
+[176/389] Generating src/nouveau/headers/clc56f.h with a custom command
+[177/389] Generating src/nouveau/headers/clc597.h with a custom command
+[178/389] Generating src/nouveau/headers/clc5b0.h with a custom command
+[179/389] Generating src/nouveau/headers/clc5b5.h with a custom command
+[180/389] Generating src/nouveau/headers/clc5c0.h with a custom command
+[181/389] Generating src/nouveau/headers/clc697.h with a custom command
+[182/389] Generating src/nouveau/headers/clc6b5.h with a custom command
+[183/389] Generating src/nouveau/headers/clc6c0.h with a custom command
+[184/389] Generating src/nouveau/headers/clc797.h with a custom command
+[185/389] Generating src/nouveau/headers/clc7b0.h with a custom command
+[186/389] Compiling C object src/util/libmesa_util.a.p/meson-generated_.._format_u_format_table.c.o
+[187/389] Linking static target src/util/libmesa_util.a
+[188/389] Generating src/nouveau/headers/clc7b5.h with a custom command
+[189/389] Generating src/nouveau/headers/clc7c0.h with a custom command
+[190/389] Generating src/nouveau/headers/clc86f.h with a custom command
+[191/389] Generating src/nouveau/headers/clc8b5.h with a custom command
+[192/389] Generating src/nouveau/headers/clc96f.h with a custom command
+[193/389] Generating src/nouveau/headers/clc9b5.h with a custom command
+[194/389] Generating src/nouveau/headers/clc9b0.h with a custom command
+[195/389] Generating src/nouveau/headers/clc997.h with a custom command
+[196/389] Generating src/nouveau/headers/clc9c0.h with a custom command
+[197/389] Generating src/nouveau/headers/clca6f.h with a custom command
+[198/389] Generating src/nouveau/headers/clcab5.h with a custom command
+[199/389] Generating src/nouveau/headers/clcd97.h with a custom command
+[200/389] Generating src/nouveau/headers/clcbc0.h with a custom command
+[201/389] Generating src/nouveau/headers/clcb97.h with a custom command
+[202/389] Generating src/nouveau/headers/clcdc0.h with a custom command
+[203/389] Generating src/nouveau/headers/clcec0.h with a custom command
+[204/389] Generating src/nouveau/headers/nv_push_class_dump.h with a custom command
+[205/389] Generating src/nouveau/headers/clce97.h with a custom command
+[206/389] Generating src/nouveau/headers/nvh_classes_cl85b5.rs with a custom command
+[207/389] Generating src/nouveau/headers/nvh_cl85b5_mthd.rs with a custom command
+[208/389] Compiling Rust source ../mesa-26.3.3/subprojects/syn-2.0.87/src/lib.rs
+[209/389] Generating src/nouveau/headers/nvh_classes_cl902d.rs with a custom command
+[210/389] Generating src/nouveau/headers/nvh_classes_cl9039.rs with a custom command
+[211/389] Generating src/nouveau/headers/nvh_classes_cl906f.rs with a custom command
+[212/389] Generating src/nouveau/headers/nvh_cl9039_mthd.rs with a custom command
+[213/389] Generating src/nouveau/headers/nvh_cl902d_mthd.rs with a custom command
+[214/389] Generating src/nouveau/headers/nvh_classes_cl9097_tex.rs with a custom command
+[215/389] Generating src/nouveau/headers/nvh_cl906f_mthd.rs with a custom command
+[216/389] Generating src/nouveau/headers/nvh_classes_cl9097.rs with a custom command
+[217/389] Generating src/nouveau/headers/nvh_cl9097_mthd.rs with a custom command
+[218/389] Generating src/nouveau/headers/nvh_classes_cl90b5.rs with a custom command
+[219/389] Generating src/nouveau/headers/nvh_cl90b5_mthd.rs with a custom command
+[220/389] Generating src/nouveau/headers/nvh_classes_cl90c0.rs with a custom command
+[221/389] Generating src/nouveau/headers/nvh_cl90c0_mthd.rs with a custom command
+[222/389] Generating src/nouveau/headers/nvh_classes_cl91c0.rs with a custom command
+[223/389] Generating src/nouveau/headers/nvh_cl91c0_mthd.rs with a custom command
+[224/389] Generating src/nouveau/headers/nvh_classes_cl9297.rs with a custom command
+[225/389] Generating src/nouveau/headers/nvh_classes_cl9297_tex.rs with a custom command
+[226/389] Generating src/nouveau/headers/nvh_cl9297_mthd.rs with a custom command
+[227/389] Generating src/nouveau/headers/nvh_classes_cla040.rs with a custom command
+[228/389] Generating src/nouveau/headers/nvh_cla040_mthd.rs with a custom command
+[229/389] Generating src/nouveau/headers/nvh_classes_cla0b5.rs with a custom command
+[230/389] Generating src/nouveau/headers/nvh_cla0b5_mthd.rs with a custom command
+[231/389] Generating src/nouveau/headers/nvh_classes_cla06f.rs with a custom command
+[232/389] Generating src/nouveau/headers/nvh_cla06f_mthd.rs with a custom command
+[233/389] Generating src/nouveau/headers/nvh_classes_cla097.rs with a custom command
+[234/389] Generating src/nouveau/headers/nvh_classes_cla097_tex.rs with a custom command
+[235/389] Generating src/nouveau/headers/nvh_classes_cla097_sph.rs with a custom command
+[236/389] Generating src/nouveau/headers/nvh_cla097_mthd.rs with a custom command
+[237/389] Generating src/nouveau/headers/nvh_classes_cla140.rs with a custom command
+[238/389] Generating src/nouveau/headers/nvh_cla140_mthd.rs with a custom command
+[239/389] Generating src/nouveau/headers/nvh_classes_cla16f.rs with a custom command
+[240/389] Generating src/nouveau/headers/nvh_cla16f_mthd.rs with a custom command
+[241/389] Generating src/nouveau/headers/nvh_classes_cla1c0.rs with a custom command
+[242/389] Generating src/nouveau/headers/nvh_classes_cla1c0_qmd.rs with a custom command
+[243/389] Generating src/nouveau/headers/nvh_cla1c0_mthd.rs with a custom command
+[244/389] Generating src/nouveau/headers/nvh_classes_cla197.rs with a custom command
+[245/389] Generating src/nouveau/headers/nvh_classes_cla197_tex.rs with a custom command
+[246/389] Generating src/nouveau/headers/nvh_classes_cla26f.rs with a custom command
+[247/389] Generating src/nouveau/headers/nvh_cla197_mthd.rs with a custom command
+[248/389] Generating src/nouveau/headers/nvh_cla26f_mthd.rs with a custom command
+[249/389] Generating src/nouveau/headers/nvh_classes_cla297.rs with a custom command
+[250/389] Generating src/nouveau/headers/nvh_classes_cla297_tex.rs with a custom command
+[251/389] Generating src/nouveau/headers/nvh_classes_clb06f.rs with a custom command
+[252/389] Generating src/nouveau/headers/nvh_cla297_mthd.rs with a custom command
+[253/389] Generating src/nouveau/headers/nvh_clb06f_mthd.rs with a custom command
+[254/389] Generating src/nouveau/headers/nvh_classes_clb097.rs with a custom command
+[255/389] Generating src/nouveau/headers/nvh_classes_clb097_tex.rs with a custom command
+[256/389] Generating src/nouveau/headers/nvh_clb097_mthd.rs with a custom command
+[257/389] Generating src/nouveau/headers/nvh_classes_clb0b5.rs with a custom command
+[258/389] Generating src/nouveau/headers/nvh_clb0b5_mthd.rs with a custom command
+[259/389] Generating src/nouveau/headers/nvh_classes_clb0c0.rs with a custom command
+[260/389] Generating src/nouveau/headers/nvh_clb0c0_mthd.rs with a custom command
+[261/389] Generating src/nouveau/headers/nvh_classes_clb0c0_qmd.rs with a custom command
+[262/389] Generating src/nouveau/headers/nvh_classes_clb197.rs with a custom command
+[263/389] Generating src/nouveau/headers/nvh_clb197_mthd.rs with a custom command
+[264/389] Generating src/nouveau/headers/nvh_classes_clb197_tex.rs with a custom command
+[265/389] Generating src/nouveau/headers/nvh_classes_clb1c0.rs with a custom command
+[266/389] Generating src/nouveau/headers/nvh_clb1c0_mthd.rs with a custom command
+[267/389] Generating src/nouveau/headers/nvh_classes_clb1c0_qmd.rs with a custom command
+[268/389] Generating src/nouveau/headers/nvh_classes_clc06f.rs with a custom command
+[269/389] Generating src/nouveau/headers/nvh_clc06f_mthd.rs with a custom command
+[270/389] Generating src/nouveau/headers/nvh_classes_clc097.rs with a custom command
+[271/389] Generating src/nouveau/headers/nvh_classes_clc097_tex.rs with a custom command
+[272/389] Generating src/nouveau/headers/nvh_clc097_mthd.rs with a custom command
+[273/389] Generating src/nouveau/headers/nvh_classes_clc197.rs with a custom command
+[274/389] Generating src/nouveau/headers/nvh_classes_clc197_tex.rs with a custom command
+[275/389] Generating src/nouveau/headers/nvh_classes_clc1b5.rs with a custom command
+[276/389] Generating src/nouveau/headers/nvh_clc197_mthd.rs with a custom command
+[277/389] Generating src/nouveau/headers/nvh_clc1b5_mthd.rs with a custom command
+[278/389] Generating src/nouveau/headers/nvh_classes_clc1c0.rs with a custom command
+[279/389] Generating src/nouveau/headers/nvh_classes_clc1c0_qmd.rs with a custom command
+[280/389] Generating src/nouveau/headers/nvh_clc1c0_mthd.rs with a custom command
+[281/389] Generating src/nouveau/headers/nvh_classes_cla0c0.rs with a custom command
+[282/389] Generating src/nouveau/headers/nvh_cla0c0_mthd.rs with a custom command
+[283/389] Generating src/nouveau/headers/nvh_classes_cla0c0_qmd.rs with a custom command
+[284/389] Generating src/nouveau/headers/nvh_classes_clc0b5.rs with a custom command
+[285/389] Generating src/nouveau/headers/nvh_clc0b5_mthd.rs with a custom command
+[286/389] Generating src/nouveau/headers/nvh_classes_clc0c0.rs with a custom command
+[287/389] Generating src/nouveau/headers/nvh_classes_clc0c0_qmd.rs with a custom command
+[288/389] Generating src/nouveau/headers/nvh_clc0c0_mthd.rs with a custom command
+[289/389] Generating src/nouveau/headers/nvh_classes_clc36f.rs with a custom command
+[290/389] Generating src/nouveau/headers/nvh_clc36f_mthd.rs with a custom command
+[291/389] Generating src/nouveau/headers/nvh_classes_clc397.rs with a custom command
+[292/389] Generating src/nouveau/headers/nvh_clc397_mthd.rs with a custom command
+[293/389] Generating src/nouveau/headers/nvh_classes_clc397_tex.rs with a custom command
+[294/389] Generating src/nouveau/headers/nvh_classes_clc3b5.rs with a custom command
+[295/389] Generating src/nouveau/headers/nvh_clc3b5_mthd.rs with a custom command
+[296/389] Generating src/nouveau/headers/nvh_classes_clc3c0.rs with a custom command
+[297/389] Generating src/nouveau/headers/nvh_clc3c0_mthd.rs with a custom command
+[298/389] Generating src/nouveau/headers/nvh_classes_clc3c0_qmd.rs with a custom command
+[299/389] Generating src/nouveau/headers/nvh_classes_clc46f.rs with a custom command
+[300/389] Generating src/nouveau/headers/nvh_clc46f_mthd.rs with a custom command
+[301/389] Generating src/nouveau/headers/nvh_classes_clc56f.rs with a custom command
+[302/389] Generating src/nouveau/headers/nvh_clc56f_mthd.rs with a custom command
+[303/389] Generating src/nouveau/headers/nvh_classes_clc597.rs with a custom command
+[304/389] Generating src/nouveau/headers/nvh_classes_clc597_tex.rs with a custom command
+[305/389] Generating src/nouveau/headers/nvh_clc597_mthd.rs with a custom command
+[306/389] Generating src/nouveau/headers/nvh_classes_clc5b0.rs with a custom command
+[307/389] Generating src/nouveau/headers/nvh_clc5b0_mthd.rs with a custom command
+[308/389] Generating src/nouveau/headers/nvh_classes_clc5b5.rs with a custom command
+[309/389] Generating src/nouveau/headers/nvh_clc5b5_mthd.rs with a custom command
+[310/389] Generating src/nouveau/headers/nvh_classes_clc5c0.rs with a custom command
+[311/389] Generating src/nouveau/headers/nvh_clc5c0_mthd.rs with a custom command
+[312/389] Generating src/nouveau/headers/nvh_classes_clc5c0_qmd.rs with a custom command
+[313/389] Generating src/nouveau/headers/nvh_classes_clc697.rs with a custom command
+[314/389] Generating src/nouveau/headers/nvh_clc697_mthd.rs with a custom command
+[315/389] Generating src/nouveau/headers/nvh_classes_clc697_tex.rs with a custom command
+[316/389] Generating src/nouveau/headers/nvh_classes_clc6b5.rs with a custom command
+[317/389] Generating src/nouveau/headers/nvh_clc6b5_mthd.rs with a custom command
+[318/389] Generating src/nouveau/headers/nvh_classes_clc6c0.rs with a custom command
+[319/389] Generating src/nouveau/headers/nvh_clc6c0_mthd.rs with a custom command
+[320/389] Generating src/nouveau/headers/nvh_classes_clc6c0_qmd.rs with a custom command
+[321/389] Generating src/nouveau/headers/nvh_classes_clc797.rs with a custom command
+[322/389] Generating src/nouveau/headers/nvh_classes_clc797_tex.rs with a custom command
+[323/389] Generating src/nouveau/headers/nvh_classes_clc797_sph.rs with a custom command
+[324/389] Generating src/nouveau/headers/nvh_clc797_mthd.rs with a custom command
+[325/389] Generating src/nouveau/headers/nvh_classes_clc7b0.rs with a custom command
+[326/389] Generating src/nouveau/headers/nvh_classes_clc7b5.rs with a custom command
+[327/389] Generating src/nouveau/headers/nvh_clc7b0_mthd.rs with a custom command
+[328/389] Generating src/nouveau/headers/nvh_clc7b5_mthd.rs with a custom command
+[329/389] Generating src/nouveau/headers/nvh_classes_clc7c0.rs with a custom command
+[330/389] Generating src/nouveau/headers/nvh_classes_clc7c0_qmd.rs with a custom command
+[331/389] Generating src/nouveau/headers/nvh_clc7c0_mthd.rs with a custom command
+[332/389] Generating src/nouveau/headers/nvh_classes_clc86f.rs with a custom command
+[333/389] Generating src/nouveau/headers/nvh_clc86f_mthd.rs with a custom command
+[334/389] Generating src/nouveau/headers/nvh_classes_clc8b5.rs with a custom command
+[335/389] Generating src/nouveau/headers/nvh_classes_clc96f.rs with a custom command
+[336/389] Generating src/nouveau/headers/nvh_clc8b5_mthd.rs with a custom command
+[337/389] Generating src/nouveau/headers/nvh_clc96f_mthd.rs with a custom command
+[338/389] Generating src/nouveau/headers/nvh_classes_clc997_tex.rs with a custom command
+[339/389] Generating src/nouveau/headers/nvh_classes_clc997.rs with a custom command
+[340/389] Generating src/nouveau/headers/nvh_clc997_mthd.rs with a custom command
+[341/389] Generating src/nouveau/headers/nvh_classes_clc9b0.rs with a custom command
+[342/389] Generating src/nouveau/headers/nvh_classes_clc9b5.rs with a custom command
+[343/389] Generating src/nouveau/headers/nvh_clc9b0_mthd.rs with a custom command
+[344/389] Generating src/nouveau/headers/nvh_clc9b5_mthd.rs with a custom command
+[345/389] Generating src/nouveau/headers/nvh_classes_clc9c0.rs with a custom command
+[346/389] Generating src/nouveau/headers/nvh_classes_clc9c0_qmd.rs with a custom command
+[347/389] Generating src/nouveau/headers/nvh_clc9c0_mthd.rs with a custom command
+[348/389] Generating src/nouveau/headers/nvh_classes_clca6f.rs with a custom command
+[349/389] Generating src/nouveau/headers/nvh_clca6f_mthd.rs with a custom command
+[350/389] Generating src/nouveau/headers/nvh_classes_clcab5.rs with a custom command
+[351/389] Generating src/nouveau/headers/nvh_clcab5_mthd.rs with a custom command
+[352/389] Generating src/nouveau/headers/nvh_classes_clcb97.rs with a custom command
+[353/389] Generating src/nouveau/headers/nvh_clcb97_mthd.rs with a custom command
+[354/389] Generating src/nouveau/headers/nvh_classes_clcb97_sph.rs with a custom command
+[355/389] Generating src/nouveau/headers/nvh_classes_clcb97_tex.rs with a custom command
+[356/389] Generating src/nouveau/headers/nvh_classes_clcbc0.rs with a custom command
+[357/389] Generating src/nouveau/headers/nvh_classes_clcbc0_qmd.rs with a custom command
+[358/389] Generating src/nouveau/headers/nvh_clcbc0_mthd.rs with a custom command
+[359/389] Generating src/nouveau/headers/nvh_classes_clcd97.rs with a custom command
+[360/389] Generating src/nouveau/headers/nvh_clcd97_mthd.rs with a custom command
+[361/389] Generating src/nouveau/headers/nvh_classes_clcd97_tex.rs with a custom command
+[362/389] Generating src/nouveau/headers/nvh_classes_clcdc0.rs with a custom command
+[363/389] Generating src/nouveau/headers/nvh_clcdc0_mthd.rs with a custom command
+[364/389] Generating src/nouveau/headers/nvh_classes_clcdc0_qmd.rs with a custom command
+[365/389] Generating src/nouveau/headers/nvh_classes_clcec0.rs with a custom command
+[366/389] Generating src/nouveau/headers/nvh_clcec0_mthd.rs with a custom command
+[367/389] Generating src/nouveau/headers/nvh_classes_clcec0_qmd.rs with a custom command
+[368/389] Generating src/nouveau/headers/nvh_classes_clce97.rs with a custom command
+[369/389] Generating bindings for Rust src/nouveau/headers/rustmod-bindgen-nvidia_hwref_maxwell_gm107_dev_mmu.h
+[370/389] Generating src/nouveau/headers/nvh_classes_clce97_tex.rs with a custom command
+[371/389] Generating bindings for Rust src/nouveau/headers/rustmod-bindgen-nvidia_hwref_pascal_gp100_dev_mmu.h
+[372/389] Generating src/nouveau/headers/nvh_clce97_mthd.rs with a custom command
+[373/389] Generating src/nouveau/nil/nil_h with a custom command
+[374/389] Generating bindings for Rust src/nouveau/headers/rustmod-bindgen-nvidia_hwref_hopper_gh100_dev_mmu.h
+[375/389] Generating bindings for Rust src/nouveau/headers/rustmod-bindgen-nvidia_hwref_turing_tu102_dev_mmu.h
+[376/389] Generating src/nouveau/compiler/latencies/sm100.rs with a custom command
+[377/389] Generating src/nouveau/headers/lib.rs with a custom command
+[378/389] Generating src/nouveau/compiler/latencies/lib.rs with a custom command
+[379/389] Compiling Rust source ../mesa-26.3.3/src/util/rust/lib.rs
+[380/389] Generating bindings for Rust src/nouveau/compiler/rustmod-bindgen-nak_private.h
+[381/389] Compiling Rust source ../mesa-26.3.3/subprojects/paste-1.0.14/src/lib.rs
+[382/389] Compiling Rust source src/compiler/rust/libcompiler.rlib.p/structured/lib.rs
+[383/389] Compiling Rust source src/nouveau/compiler/latencies/lib.rs
+[384/389] Compiling Rust source ../mesa-26.3.3/subprojects/rustc-hash-2.1.1/src/lib.rs
+[385/389] Compiling Rust source src/nouveau/compiler/nak_bindings.rs
+[386/389] Compiling Rust source ../mesa-26.3.3/src/compiler/rust/proc/lib.rs
+[387/389] Compiling Rust source ../mesa-26.3.3/src/nouveau/compiler/nak/ir_proc.rs
+[388/389] Compiling Rust source src/nouveau/headers/lib.rs
+[389/389] Compiling Rust source ../mesa-26.3.3/src/nouveau/compiler/nak/lib.rs
