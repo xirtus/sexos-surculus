@@ -26,7 +26,7 @@ sex-libc = { path = "../../crates/sex-libc" }
 # for the NVK platform shim
 sex-pdx = { path = "../../crates/sex-pdx" }
 sex-app = { path = "../../crates/sex-app", default-features = false }
-foreplay-showcase = { path = "/tmp/fs/crates/foreplay-showcase" }
+foreplay-showcase = { git = "https://github.com/xirtus/Foreplay", rev = "54f998e28546ebd85d55d0224a8af79563ee6914" }
 
 [workspace]
 
