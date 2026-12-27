@@ -71,3 +71,4 @@ else
     grep -E "error:" "$out/nvk-link.log" | grep -v "undefined symbol" | head -40
     [[ -z ${NVK_LINK_REQUIRED:-} ]] || exit 1
 fi
+
