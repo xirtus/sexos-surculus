@@ -63,6 +63,8 @@ fn core_speed() -> String {
 static STAGE: AtomicUsize = AtomicUsize::new(0);
 const STAGES: [&str; 6] = ["start", "nvk", "window", "engine-load", "playing", "closing"];
 static FRAMES: AtomicU64 = AtomicU64::new(0);
+/// The frame of the last `[fpkit.steps]` line.
+static STEPS_AT: AtomicU32 = AtomicU32::new(0);
 /// What copying the last picture into the window and handing it to Display took.
 static BLIT_US: AtomicU32 = AtomicU32::new(0);
 static SHOW_US: AtomicU32 = AtomicU32::new(0);
@@ -450,6 +452,12 @@ fn main() {
                 log(&format!("[fpkit.gpu{}] n={n} {}", if k == 0 { "" } else { "+" }, part.join(" ")));
             }
             log(&format!("{} n={n}", core_speed()));
+            let last = STEPS_AT.swap(n as u32, Relaxed);
+            let steps = foreplay_showcase::steps::spent((n as u32).saturating_sub(last));
+            let steps: Vec<&str> = steps.split(' ').collect();
+            for part in steps.chunks(12) {
+                log(&format!("[fpkit.steps] n={n} {}", part.join(" ")));
+            }
         }
         // memory on the card by name; making the list takes a moment
         if n % 240 == 0 || [2, 30, 60, 120].contains(&n) {
