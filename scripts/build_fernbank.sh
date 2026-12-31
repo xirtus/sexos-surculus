@@ -7,6 +7,7 @@
 # Links again with SEX_LAYOUT_SEED=1,2,... until scripts/key_bytes.py finds no
 # WRPKRU/XRSTOR bytes, then strips it; the 32 MiB limit is only for
 # sandboxed programs (restricted_load.rs); a file in /bin may be up to 1 GiB on the x17 (sex_pdx::program_store).
+# The 112 MiB below are our own mark, to notice when it grows.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 root=$PWD
@@ -29,7 +30,7 @@ for seed in $(seq 0 399); do
   strip -o "$bin.stripped" "$bin"
   if python3 scripts/key_bytes.py "$bin.stripped"; then
     size=$(stat -c %s "$bin.stripped")
-    [[ $size -le 100663296 ]] || { echo "fernbank is $size bytes, over the 96 MiB it may take" >&2; exit 1; }
+    [[ $size -le 117440512 ]] || { echo "fernbank is $size bytes, over the 112 MiB we allow it" >&2; exit 1; }
     mkdir -p iso_root/programs
     cp "$bin.stripped" iso_root/programs/fernbank
     echo "[fernbank] seed=$seed bytes=$size sha256=$(sha256sum iso_root/programs/fernbank | cut -c1-64)"

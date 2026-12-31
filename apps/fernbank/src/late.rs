@@ -52,6 +52,9 @@ struct Began {
     tsc: u64,
 }
 
+// SAFETY: `page` is only read and written through the C calls, which any thread may make.
+unsafe impl Send for Late {}
+
 pub struct Late {
     /// The page the GPU reads, null while late look is off.
     page: *mut u8,
@@ -65,11 +68,6 @@ pub struct Late {
     newer: u32,
     /// Age of the newest sample the CPU could see when the picture was shown.
     feed: Vec<u64>,
-    /// Pictures whose sample was taken before we waited for them, and pictures shown
-    /// when the GPU was already through the next frame too.
-    early_taken: u32,
-    picture_early: u32,
-    next_done: u32,
     since: Instant,
     since_tsc: u64,
 }
@@ -124,9 +122,6 @@ impl Late {
             late: Vec::new(),
             newer: 0,
             feed: Vec::new(),
-            early_taken: 0,
-            picture_early: 0,
-            next_done: 0,
             since: Instant::now(),
             since_tsc: tsc(),
         }
@@ -160,11 +155,10 @@ impl Late {
         self.began[self.frame as usize % 8] = Began { frame: self.frame, seq: s.seq, tsc: s.tsc };
     }
 
-    /// After a picture went to Display. Every 5 s of moving pictures gives a line.
-    pub fn shown(&mut self, session: &HostSession) -> Option<String> {
-        let (behind, taken) = (session.frames_behind(), session.late_taken());
+    /// After picture number `shown` went to Display, with what it took from the page. Every 5 s
+    /// of moving pictures gives a line.
+    pub fn shown(&mut self, shown: u32, taken: Option<Taken>) -> Option<String> {
         let now = tsc();
-        let shown = self.frame.saturating_sub(behind);
         let b = self.began[shown as usize % 8];
         if b.frame == shown && b.seq != 0 && self.began[(shown as usize + 7) % 8].seq != b.seq {
             self.early.push(now.saturating_sub(b.tsc));
@@ -173,9 +167,6 @@ impl Late {
             self.newer += (t > b.tsc) as u32;
             self.late.push(now.saturating_sub(t));
             self.feed.push(self.newest().map_or(0, |s| now.saturating_sub(s.tsc)));
-            self.early_taken += session.late_early() as u32;
-            self.picture_early += session.picture_early() as u32;
-            self.next_done += (behind > 0 && session.late_record(0).is_some()) as u32;
         }
         if self.since.elapsed() < Duration::from_secs(5) || self.early.len() < 30 {
             return None;
@@ -191,10 +182,10 @@ impl Late {
         let n = self.early.len();
         let (early, late, feed) = (stat(&mut self.early), stat(&mut self.late), stat(&mut self.feed));
         let line = format!(
-            "[fpkit.late] source={} pictures={n} newer={} begin_age_ms {early} shown_age_ms {late} feed_age_ms {feed} early={} picture_early={} next_done={}",
-            if self.test { "swing" } else { "shell" }, self.newer, self.early_taken, self.picture_early, self.next_done,
+            "[fpkit.late] source={} pictures={n} newer={} begin_age_ms {early} shown_age_ms {late} feed_age_ms {feed}",
+            if self.test { "swing" } else { "shell" }, self.newer,
         );
-        (self.newer, self.early_taken, self.picture_early, self.next_done) = (0, 0, 0, 0);
+        self.newer = 0;
         self.since = Instant::now();
         self.since_tsc = tsc();
         Some(line)

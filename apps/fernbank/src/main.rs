@@ -13,7 +13,7 @@
 //! Serial lines for the x17 check, each ending in `app=fernbank` (so
 //! `hw fernbank` finds them): `[fpkit.start]`, `[fpkit.nvk]`, `[fpkit.stage]`,
 //! `[fpkit.ready]` (with `ray_query=` and `water_rt=`), `[fpkit.frame]` (first four, then every 30th),
-//! `[fpkit.closed] frames=N`; `[fpkit.alive]` every 5 s from a watch thread
+//! `[fpkit.closed] frames=N`, `[fpkit.ended] after_ms=N` (taking the game down); `[fpkit.alive]` every 5 s from a watch thread
 //! (stage, frames, heap asked for); `[fpkit.load]` at frame 60 (what the start did, and when); `[fpkit.late]` compares the age of the mouse sample
 //! a frame began with and of the one the GPU took last (`--late-test`: without a mouse,
 //! `--env FP_LATE_LOOK=0`: late look off); on failure `[fpkit.panic]`, `[fpkit.oom]`,
@@ -27,10 +27,12 @@ mod nvk_platform;
 mod late;
 
 use foreplay_showcase::play::host::{HostSession, Key, Mouse};
+use foreplay_showcase::show::Picture;
 use sex_libc as _;
 use sex_std::sex_app::{sound::Sound, Event};
 use std::alloc::{GlobalAlloc, Layout, System};
-use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering::Relaxed};
+use std::sync::atomic::{AtomicU32, AtomicU64, AtomicUsize, Ordering::Relaxed};
+use std::sync::{Arc, Mutex, PoisonError};
 use std::time::{Duration, Instant};
 
 /// One serial line, tagged so `hw fernbank` finds it.
@@ -40,8 +42,7 @@ fn log(line: &str) {
 
 /// How fast this core is right now: 40 pieces of 100,000 steps that each wait for the one
 /// before (one core cycle a step), timed in TSC cycles. The quickest piece gives the clock,
-/// the sum over the quickest says how much of the time others had this core. Takes a
-/// millisecond or two, so it is only asked for with `--env FP_GPU_TIMES=1`.
+/// the sum over the quickest says how much of the time others had this core.
 fn core_speed() -> String {
     let tsc = || unsafe { core::arch::x86_64::_rdtsc() };
     let core_at = |i: u32| sex_pdx::mesh_stats::core(i).map_or(0, |c| c.running);
@@ -62,6 +63,11 @@ fn core_speed() -> String {
 static STAGE: AtomicUsize = AtomicUsize::new(0);
 const STAGES: [&str; 6] = ["start", "nvk", "window", "engine-load", "playing", "closing"];
 static FRAMES: AtomicU64 = AtomicU64::new(0);
+/// The frame of the last `[fpkit.steps]` line.
+static STEPS_AT: AtomicU32 = AtomicU32::new(0);
+/// What copying the last picture into the window and handing it to Display took.
+static BLIT_US: AtomicU32 = AtomicU32::new(0);
+static SHOW_US: AtomicU32 = AtomicU32::new(0);
 /// Bytes the program holds from its heap right now (by this allocator).
 static HEAP_BYTES: AtomicUsize = AtomicUsize::new(0);
 
@@ -146,10 +152,16 @@ fn game_key(code: u8) -> Option<Key> {
 }
 
 /// RGBA8 rows into the window's XRGB8888 page.
-fn blit(rgba: &[u8], out: &mut [u32]) {
-    for (px, o) in rgba.chunks_exact(4).zip(out.iter_mut()) {
-        *o = (px[0] as u32) << 16 | (px[1] as u32) << 8 | px[2] as u32;
+fn blit(p: &Picture<'_>, out: &mut [u32]) {
+    for (row, line) in p.pixels.chunks(p.stride).zip(out.chunks_mut(p.width.max(1))) {
+        for (px, o) in row.as_chunks::<4>().0.iter().zip(line) {
+            *o = (px[0] as u32) << 16 | (px[1] as u32) << 8 | px[2] as u32;
+        }
     }
+}
+
+fn lock<T>(m: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {
+    m.lock().unwrap_or_else(PoisonError::into_inner)
 }
 
 /// One line of text in the window when the island cannot run.
@@ -302,6 +314,11 @@ fn main() {
     if !args.iter().any(|a| a == "--width") {
         args.extend(["--width".into(), w.max(320).to_string(), "--height".into(), h.max(180).to_string()]);
     }
+    // 40 frames a second first, then as sharp as the RTX can: 60 are out of reach, and pixels given
+    // up below this buy next to no time.
+    if !args.iter().any(|a| a == "--budget-ms" || a == "--fixed-res") {
+        args.extend(["--budget-ms".into(), "25".into()]);
+    }
     stage(3);
     let mut session = match HostSession::new(&args) {
         Ok(s) => s,
@@ -311,7 +328,6 @@ fn main() {
             return;
         }
     };
-    session.set_skip_readback_copy(no_copy);
     let (sw, sh) = session.size();
     log(&format!("[fpkit.ready] {sw}x{sh} rate={} {}", session.sample_rate(), session.gpu_summary()));
 
@@ -328,14 +344,47 @@ fn main() {
     let mut n: u64 = 0;
     // The GPU turns each frame to the newest mouse sample (ports/mesa/winsys/sexos_nvk_late.h).
     #[cfg(feature = "nvk")]
-    let mut late = late::Late::start(&mut session, late_test);
+    let late = Arc::new(Mutex::new(late::Late::start(&mut session, late_test)));
     #[cfg(not(feature = "nvk"))]
     let _ = late_test;
+    // Pictures go to the window from a thread of their own, each the moment the GPU is done with
+    // it. The events are read here, so the two share the window.
+    let window = Arc::new(Mutex::new(window));
+    let showing = {
+        let window = window.clone();
+        #[cfg(feature = "nvk")]
+        let late = late.clone();
+        move |p: Picture<'_>| {
+            let t0 = Instant::now();
+            let page = lock(&window).frame(p.width, p.height) as *mut [u32];
+            // SAFETY: the page is this window's until `show_frame`; only this thread draws, and
+            // reading events meanwhile does not touch it.
+            let page = unsafe { &mut *page };
+            if !no_copy {
+                blit(&p, page);
+            }
+            let t1 = Instant::now();
+            lock(&window).show_frame(p.width, p.height);
+            BLIT_US.store((t1 - t0).as_micros() as u32, Relaxed);
+            SHOW_US.store(t1.elapsed().as_micros() as u32, Relaxed);
+            #[cfg(feature = "nvk")]
+            if let Some(line) = lock(&late).shown(p.number, p.taken) {
+                log(&line);
+            }
+        }
+    };
+    if let Err(e) = session.show_on_thread(showing) {
+        log(&format!("[fpkit.error] no thread to show pictures: {e}"));
+        return;
+    }
     // time outside session/blit/show, from the previous frame: window events, audio mix
     let (mut events_ms, mut audio_ms) = (0.0f64, 0.0f64);
     'run: loop {
         let te = Instant::now();
-        while let Some(event) = window.poll() {
+        loop {
+            // not in the `while let`: that would keep the lock while the event is handled
+            let event = lock(&window).poll();
+            let Some(event) = event else { break };
             match event {
                 Event::Close => break 'run,
                 Event::Resize { width, height } => session.resize(width as u32, height as u32),
@@ -367,31 +416,21 @@ fn main() {
             }
         }
         #[cfg(feature = "nvk")]
-        late.begin(&mut session, last_pointer);
+        lock(&late).begin(&mut session, last_pointer);
         let now = Instant::now();
         events_ms = (now - te).as_secs_f64() * 1000.0;
         let dt = now.duration_since(last).as_secs_f64();
         last = now;
-        let (fw, fh) = session.size();
-        // Where the frame goes: game step + render + readback (session.frame), copy
-        // into the window page (blit), hand the page to the compositor (show).
+        // Where the frame goes: game step, render and waiting for the picture before to be out
+        // (session.frame). Beside it the picture before is copied into the window page (blit) and
+        // handed to the compositor (show).
         if !pause.is_zero() {
             std::thread::sleep(pause);
         }
         let t0 = Instant::now();
         let t_before = session.time();
         session.frame(fixed_dt.unwrap_or(dt));
-        let img = session.image();
         let t1 = Instant::now();
-        let page = window.frame(fw as usize, fh as usize);
-        blit(img.as_raw(), page);
-        let t2 = Instant::now();
-        window.show_frame(fw as usize, fh as usize);
-        let t3 = Instant::now();
-        #[cfg(feature = "nvk")]
-        if let Some(line) = late.shown(&session) {
-            log(&line);
-        }
         n += 1;
         FRAMES.store(n, Relaxed);
         if n <= 4 || dt > 0.5 || n % 30 == 0 || (n <= 120 && n % 10 == 0) {
@@ -401,19 +440,32 @@ fn main() {
                 session.time(),
                 dt * 1000.0,
                 (t1 - t0).as_secs_f64() * 1000.0,
-                (t2 - t1).as_secs_f64() * 1000.0,
-                (t3 - t2).as_secs_f64() * 1000.0,
+                f64::from(BLIT_US.load(Relaxed)) / 1000.0,
+                f64::from(SHOW_US.load(Relaxed)) / 1000.0,
             ));
             // the renderer's split, on its own line (long lines get cut in the log)
             log(&format!("[fpkit.time] n={n} {}", session.timing()));
-            log(&format!("[fpkit.gpu] n={n} {}", session.gpu_times()));
-            if std::env::var_os("FP_GPU_TIMES").is_some() {
-                log(&format!("{} n={n}", core_speed()));
+            // a line of the system's log holds 255 letters
+            let times = session.gpu_times();
+            let spans: Vec<&str> = times.split(' ').collect();
+            for (k, part) in spans.chunks(12).enumerate() {
+                log(&format!("[fpkit.gpu{}] n={n} {}", if k == 0 { "" } else { "+" }, part.join(" ")));
+            }
+            log(&format!("{} n={n}", core_speed()));
+            let last = STEPS_AT.swap(n as u32, Relaxed);
+            let steps = foreplay_showcase::steps::spent((n as u32).saturating_sub(last));
+            let steps: Vec<&str> = steps.split(' ').collect();
+            for part in steps.chunks(12) {
+                log(&format!("[fpkit.steps] n={n} {}", part.join(" ")));
             }
         }
         // memory on the card by name; making the list takes a moment
-        if n % 240 == 0 {
-            log(&format!("[fpkit.vram] n={n} {}", session.gpu_memory(12)));
+        if n % 240 == 0 || [2, 30, 60, 120].contains(&n) {
+            let list = session.gpu_memory(30);
+            let parts: Vec<&str> = list.split(' ').collect();
+            for (k, part) in parts.chunks(8).enumerate() {
+                log(&format!("[fpkit.vram{}] n={n} {}", if k == 0 { "" } else { "+" }, part.join(" ")));
+            }
         }
         // the log may have rolled past the start by now, so what it did comes again here, and later
         // what the game builds while it runs
@@ -437,4 +489,8 @@ fn main() {
     }
     stage(5);
     log(&format!("[fpkit.closed] frames={n} t={:.2}", session.time()));
+    // Shell ends a program that is not gone five seconds after Close.
+    let began = Instant::now();
+    drop(session);
+    log(&format!("[fpkit.ended] after_ms={}", began.elapsed().as_millis()));
 }
