@@ -25,7 +25,6 @@ struct nvkmd_sexos_ctx {
    struct sexos_nvk_ctx ctx;
    const struct sexos_nvk3_status *status;
    struct nvkmd_mem *done; /* the done word and its pushes, may be NULL */
-   struct nvkmd_mem *trace; /* GPU times per batch, only when asked for */
    bool is_bind;
 };
 
@@ -87,6 +86,8 @@ struct nvkmd_sexos_mem {
     * util_queue_drop_job on `washed`. */
    struct util_queue_fence washed;
    bool washing;
+   /* Its last owner needed zeros: it is washed when freed. */
+   bool wanted_zero;
    bool clean;
 };
 NVKMD_DECL_SUBCLASS(mem, sexos);

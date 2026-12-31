@@ -13,16 +13,10 @@
     can run, and then waits in the driver. After 8 ms it sleeps between its questions as before,
     so a long wait does not keep a core busy.
 - **Needs:** a driver that sees the end of a batch without a call to the service (status page or
-  the program's own done word). The Mesa 26.3.3 driver has both; the 1 ms wait dates from a
-  service that told only a waiting caller. `vkGetFenceStatus` alone needs the same.
-- **To compare:** `crossdress-vk --present-wait` turns the early present off.
+  the program's own done word). Both are in the Mesa driver since PR 1714; the 1 ms wait dates from
+  before that.
+- **To compare:** `crossdress-vk --present-wait` turns the early present off (`--display-wait` restores blocking Display waits).
 - **Checked on the host:** the order of turns and the sleeps (unit test), Crossdress's own tests,
   the Vulkan triangle on lavapipe. The Wine and DXVK tests skip here, for want of their files.
-- **Result (x17, v669, Doom 854x515, 60 s each):** 384, 341, 384 and 384 fps against 341 and
-  331 with the driver before (1c8b2d998), all after the first 14 s. vkQuake 200 (its own limit), Diablo about 470, each with a resize and a close, no fault.
-- **New, off by default:** `--gpu-time` prints `[crossdress.vk.gpu]` once a second:
-  the time the RTX worked, had nothing to do, and had work it had not begun. The GPU writes its own
-  clock before and after each batch (semaphore release with timestamp). `gpu_ms` in the service's
-  `phase=time` line only says that work was outstanding.
-- **Open:** whether the early present and the quiet kicks add anything to this. The picture's
-  order was seen only in a still.
+- **Open:** Doom, DevilutionX and vkQuake on the x17. That this wait is what holds Doom back is
+  read from the code and the call times, not measured yet.

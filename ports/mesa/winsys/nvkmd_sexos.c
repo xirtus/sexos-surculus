@@ -116,8 +116,6 @@ nvkmd_sexos_ctx_destroy(struct nvkmd_ctx *_ctx)
    sexos_nvk_ctx_finish(&ctx->ctx);
    if (ctx->done)
       nvkmd_mem_unref(ctx->done);
-   if (ctx->trace)
-      nvkmd_mem_unref(ctx->trace);
    dev->service->ctx_destroy(dev->service->user, status);
    simple_mtx_destroy(&ctx->mutex);
    FREE(ctx);
@@ -262,17 +260,6 @@ const struct nvkmd_ctx_ops nvkmd_sexos_bind_ctx_ops = {
    .flush = nvkmd_sexos_ctx_flush,
 };
 
-/* For a program that wants to know where its GPU time goes: `on` before the
- * device is made; then `sexos_nvk_gpu_trace_take` about once a second. */
-static bool sexos_nvk_trace_wanted;
-
-void sexos_nvk_gpu_trace_on(void);
-void
-sexos_nvk_gpu_trace_on(void)
-{
-   sexos_nvk_trace_wanted = true;
-}
-
 static VkResult
 nvkmd_sexos_create_ctx(struct nvkmd_dev *_dev, struct vk_object_base *log_obj,
                        enum nvkmd_engines engines, struct nvkmd_ctx **ctx_out)
@@ -295,14 +282,6 @@ nvkmd_sexos_create_ctx(struct nvkmd_dev *_dev, struct vk_object_base *log_obj,
       sexos_nvk_ctx_use_done(&ctx->ctx, map, ctx->done->va->addr);
       if (dev->service->ctx_done)
          dev->service->ctx_done(dev->service->user, ctx->status, map);
-   }
-   if (sexos_nvk_trace_wanted && !ctx->is_bind &&
-       nvkmd_dev_alloc_mapped_mem(_dev, log_obj, SEXOS_NVK_TRACE_BYTES, 0,
-                                  NVKMD_MEM_GART | NVKMD_MEM_COHERENT, NVKMD_MEM_MAP_RDWR,
-                                  &ctx->trace) == VK_SUCCESS) {
-      void *map = ctx->trace->map;
-      memset(map, 0, SEXOS_NVK_TRACE_BYTES);
-      sexos_nvk_ctx_use_trace(&ctx->ctx, map, ctx->trace->va->addr);
    }
    *ctx_out = &ctx->base;
    return VK_SUCCESS;
@@ -538,7 +517,8 @@ static void
 mem_start_washing(struct nvkmd_sexos_dev *dev, struct nvkmd_sexos_mem *mem)
 {
    mem->clean = false;
-   if (mem->base.size_B < NVKMD_SEXOS_WASH_MIN_B)
+   /* Whoever took it did not need zeros, so the next one like it won't either. */
+   if (!mem->wanted_zero || mem->base.size_B < NVKMD_SEXOS_WASH_MIN_B)
       return;
    if (dev->washer_state == NVKMD_SEXOS_WASHER_NEW)
       dev->washer_state = util_queue_init(&dev->washer, "nvkwash", NVKMD_SEXOS_IDLE_MEMS, 1,
@@ -587,8 +567,13 @@ nvkmd_sexos_alloc_mem(struct nvkmd_dev *_dev, struct vk_object_base *log_obj,
     * caches: NVK must not flush cache lines around it. */
    flags |= NVKMD_MEM_COHERENT;
 
-   /* An idle object of this size and kind: zeroed like new memory, its GPU
-    * address already bound. */
+   /* NVK counts on zeros in its own memory. An application's memory is only zero
+    * when it asks (VK_EXT_zero_initialize_device_memory): vkd3d-proton takes and
+    * frees a 16 MiB block every frame and clears what it needs of it itself. */
+   const bool want_zero = !(flags & NVKMD_MEM_CLIENT) || (flags & NVKMD_MEM_ZERO);
+   flags &= ~NVKMD_MEM_ZERO;
+
+   /* An idle object of this size and kind, its GPU address already bound. */
    struct nvkmd_sexos_mem *idle = NULL;
    uint32_t slot = 0;
    simple_mtx_lock(&dev->mem_mutex);
@@ -598,8 +583,10 @@ nvkmd_sexos_alloc_mem(struct nvkmd_dev *_dev, struct vk_object_base *log_obj,
           m->base.va->addr % va_align_B == 0) {
          idle = m;
          slot = i;
-         /* Best is one the washer is done with. */
-         if (!m->washing || util_queue_fence_is_signalled(&m->washed))
+         /* Best is one the washer is done with, or for one that needs no zeros
+          * one the washer never saw. */
+         if (want_zero == m->wanted_zero &&
+             (!m->washing || util_queue_fence_is_signalled(&m->washed)))
             break;
       }
    }
@@ -612,14 +599,15 @@ nvkmd_sexos_alloc_mem(struct nvkmd_dev *_dev, struct vk_object_base *log_obj,
       simple_mtx_destroy(&idle->base.map_mutex);
       nvkmd_mem_init(&dev->base, &idle->base, &nvkmd_sexos_mem_ops, flags, size_B, mem_align_B);
       idle->base.va = va;
+      idle->wanted_zero = want_zero;
       p_atomic_inc(&mem_trace.reused);
-      if (!idle->clean) {
+      if (want_zero && !idle->clean) {
          memset(idle->mem.map, 0, size_B);
+         idle->clean = true;
          p_atomic_add(&mem_trace.cleared_bytes, size_B);
       }
-      /* NVK need not clear it again for a program that asks for zeroed memory
-       * (VK_EXT_zero_initialize_device_memory). */
-      idle->base.zeroed = true;
+      /* NVK need not clear it again. */
+      idle->base.zeroed = idle->clean;
       *mem_out = &idle->base;
       return VK_SUCCESS;
    }
@@ -627,6 +615,7 @@ nvkmd_sexos_alloc_mem(struct nvkmd_dev *_dev, struct vk_object_base *log_obj,
    struct nvkmd_sexos_mem *mem = CALLOC_STRUCT(nvkmd_sexos_mem);
    if (mem == NULL)
       return vk_error(log_obj, VK_ERROR_OUT_OF_HOST_MEMORY);
+   mem->wanted_zero = want_zero;
    p_atomic_inc(&mem_trace.fresh);
 
    /* Device-local memory nobody maps comes from VRAM, in 16 MiB pieces (the

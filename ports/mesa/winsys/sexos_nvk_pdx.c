@@ -3,7 +3,6 @@
  * (crates/sex-pdx/NVK_V3.md) and the device facts protocol
  * (ports/mesa-nvk/DEVICE_INFO_V2.md). */
 #include "sexos_nvk_pdx.h"
-#include "sexos_nvk_ctx.h"
 
 #include "device_info_v2.h"
 #include "sexos_nvk_late.h"
@@ -27,17 +26,11 @@
  * It keeps the core for about 0.2 ms, then yields between rounds. */
 #define KEEP_CORE_ROUNDS 64u
 #define MAX_CONTEXTS 16u
-/* Quiet kicks the service may still owe a look before one waits for it, so a fast
- * program cannot fill the service's inbox. */
-#define QUIET_KICKS 8u
 
 struct context_row {
    const struct sexos_nvk3_status *status;
    const uint64_t *done; /* the program's own done word, or NULL */
    uint64_t token, id;
-   const struct sexos_nvk3_ring *ring;
-   bool waits; /* a bind context: its caller waits for the result anyway */
-   uint32_t quiet, quiet_tail; /* quiet kicks not seen taken, the last one's tail */
 };
 
 struct client {
@@ -226,9 +219,7 @@ pdx_ctx_create(void *user, uint32_t engines, struct sexos_nvk3_ring **ring,
       call(SEXOS_NVK3_CTX_DESTROY, token, 0, CALL_TIMEOUT_MS, NULL);
       return s;
    }
-   *row = (struct context_row){ .status = st, .token = token, .id = st->context,
-                                  .ring = (const void *)(uintptr_t)ring_va,
-                                  .waits = engines & SEXOS_NVK3_ENGINE_BIND };
+   *row = (struct context_row){ .status = st, .token = token, .id = st->context };
    *ring = (void *)(uintptr_t)ring_va;
    *status = st;
    return SEXOS_NVK_OK;
@@ -272,23 +263,8 @@ static void
 pdx_kick(void *user, const struct sexos_nvk3_status *status)
 {
    struct context_row *row = row_of_status(user, status);
-   if (!row)
-      return;
-   if (!row->waits && (sexos_nvk3_load32(&status->flags) & SEXOS_NVK3_STATUS_QUIET_KICK)) {
-      if ((int32_t)(sexos_nvk3_load32(&status->head) - row->quiet_tail) >= 0)
-         row->quiet = 0;
-      if (row->quiet < QUIET_KICKS) {
-         const struct sexos_nvk3_call c = sexos_nvk3_call(SEXOS_NVK3_KICK_QUIET, row->token, 0);
-         const uint32_t tail = sexos_nvk3_load32(&row->ring->tail);
-         if (sexos_nvk_platform_post(c.opcode, c.args[0], c.args[1], c.args[2])) {
-            row->quiet++;
-            row->quiet_tail = tail;
-            return;
-         }
-      }
-      row->quiet = 0;
-   }
-   call(SEXOS_NVK3_KICK, row->token, 0, CALL_TIMEOUT_MS, NULL);
+   if (row)
+      call(SEXOS_NVK3_KICK, row->token, 0, CALL_TIMEOUT_MS, NULL);
 }
 
 static enum sexos_nvk_wait
@@ -354,35 +330,6 @@ pdx_gpu_timestamp(void *user)
    uint64_t ns = 0;
    call(SEXOS_NVK3_TIMESTAMP, c->epoch, 0, CALL_TIMEOUT_MS, &ns);
    return ns;
-}
-
-/* For the program (see `sexos_nvk_gpu_trace_on`): the counts since the last call. */
-void sexos_nvk_gpu_trace_take(struct sexos_nvk_gpu_trace *out);
-void
-sexos_nvk_gpu_trace_take(struct sexos_nvk_gpu_trace *out)
-{
-   /* The two clocks are read together only as well as the call is quick, so
-    * the quickest of a few calls counts. What they take is worth knowing too. */
-   enum { CALLS = 9 };
-   uint64_t took[CALLS], gpu = 0, tsc = 0;
-   for (unsigned i = 0; i < CALLS; i++) {
-      const uint64_t before = __builtin_ia32_rdtsc();
-      const uint64_t now = pdx_gpu_timestamp(&client);
-      const uint64_t t = __builtin_ia32_rdtsc() - before;
-      if (now && (!gpu || t < took[0])) {
-         gpu = now;
-         tsc = before + t / 2;
-      }
-      unsigned at = i;
-      for (; at > 0 && took[at - 1] > t; at--)
-         took[at] = took[at - 1];
-      took[at] = t;
-   }
-   sexos_nvk_trace_clocks(gpu, tsc);
-   sexos_nvk_trace_take(out);
-   out->call_tsc[0] = took[0];
-   out->call_tsc[1] = took[CALLS / 2];
-   out->call_tsc[2] = took[CALLS - 1];
 }
 
 /* Program memory comes from the program's own allocator: the run's heap is
